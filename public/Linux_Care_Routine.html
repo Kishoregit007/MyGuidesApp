@@ -1,0 +1,404 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Linux Care Routine</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: sticky header with search and frequency chips, a "due now" summary strip, then expandable command cards grouped by frequency or by topic. */
+:root{
+  --bg:#f5f3f7; --surface:#ffffff; --fg:#1d1722; --muted:#625a6b; --line:#dcd6e2;
+  --accent:#8a2f6f; --accent-fg:#ffffff; --accent-soft:#f0dfea;
+  --code-bg:#1f1626; --code-fg:#efe6f4; --code-mute:#9d8fa8;
+  --good:#1d7a4d; --good-bg:#dff1e7; --warn:#9a5b00; --warn-bg:#fbefd9; --bad:#a3262a; --bad-bg:#f8dfe0; --note-bg:#ece7f3;
+  --font-body:ui-sans-serif,system-ui,-apple-system,"Segoe UI","Ubuntu","Noto Sans",Roboto,Helvetica,Arial,sans-serif;
+  --font-mono:ui-monospace,"Ubuntu Mono","JetBrains Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#17101c; --surface:#211828; --fg:#efe9f3; --muted:#a99db3; --line:#3a2d44;
+    --accent:#f0955b; --accent-fg:#1a0f12; --accent-soft:#3a2430;
+    --code-bg:#0f0a13; --code-fg:#efe6f4; --code-mute:#8c7f98;
+    --good:#5fd39b; --good-bg:#1b3328; --warn:#f1b660; --warn-bg:#3a2c16; --bad:#f08a8d; --bad-bg:#3d1f21; --note-bg:#2b2036; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17101c; --surface:#211828; --fg:#efe9f3; --muted:#a99db3; --line:#3a2d44;
+  --accent:#f0955b; --accent-fg:#1a0f12; --accent-soft:#3a2430;
+  --code-bg:#0f0a13; --code-fg:#efe6f4; --code-mute:#8c7f98;
+  --good:#5fd39b; --good-bg:#1b3328; --warn:#f1b660; --warn-bg:#3a2c16; --bad:#f08a8d; --bad-bg:#3d1f21; --note-bg:#2b2036; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.55;margin:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.wrap{max-width:980px;margin:0 auto}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
+h1{font-size:1.4rem;line-height:1.2;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.sub{color:var(--muted);font-size:.88rem;margin:2px 0 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+input[type=search]{flex:1 1 220px;min-width:0;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg)}
+button{font:inherit;cursor:pointer}
+.chip,.tbtn{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--fg);font-size:.84rem}
+.chip:hover,.tbtn:hover{border-color:var(--accent)}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:600}
+.chip small{opacity:.8;margin-left:4px;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.strip{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.panel h2{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.panel .big{font-size:1.9rem;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.panel p{margin:4px 0 0;color:var(--muted);font-size:.88rem}
+.routine ol{margin:6px 0 0;padding-left:1.2rem;font-size:.92rem}
+.routine li{margin:3px 0}
+h3.grp{font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:26px 0 8px;display:flex;gap:10px;align-items:baseline}
+h3.grp span{color:var(--muted);letter-spacing:0;text-transform:none;font-weight:400}
+details.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:0 0 8px}
+details.card>summary{cursor:pointer;list-style:none;padding:11px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+details.card>summary::-webkit-details-marker{display:none}
+.ttl{font-weight:600}
+.meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.badge{font-size:.72rem;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.badge.f{color:var(--accent);border-color:var(--accent)}
+.badge.due{background:var(--warn-bg);color:var(--warn);border-color:transparent;font-weight:600}
+.badge.ok{background:var(--good-bg);color:var(--good);border-color:transparent}
+.badge.never{background:var(--note-bg);color:var(--muted);border-color:transparent}
+.badge.over{background:var(--bad-bg);color:var(--bad);border-color:transparent;font-weight:600}
+.cat{grid-column:1/-1;color:var(--muted);font-size:.8rem}
+details.card[open]>summary{border-bottom:1px solid var(--line)}
+.cb{padding:6px 14px 14px}
+.cb h4{margin:14px 0 4px;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cb p{margin:4px 0}
+.pw{position:relative;margin:6px 0}
+pre{margin:0;background:var(--code-bg);color:var(--code-fg);border-radius:8px;padding:11px 14px;overflow-x:auto;font-family:var(--font-mono);font-size:.84rem;line-height:1.55}
+.cp{position:absolute;top:6px;right:6px;padding:3px 9px;font-size:.72rem;border:1px solid #5a4a66;border-radius:5px;background:#2c2036;color:#efe6f4}
+.effect{display:inline-block;font-size:.78rem;padding:2px 9px;border-radius:6px;margin-top:2px}
+.effect.safe{background:var(--good-bg);color:var(--good)}
+.effect.change{background:var(--note-bg);color:var(--fg)}
+.effect.care{background:var(--warn-bg);color:var(--warn)}
+.donebar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:.86rem;color:var(--muted)}
+.donebar button{padding:6px 12px;border:1px solid var(--accent);color:var(--accent);background:transparent;border-radius:7px;font-size:.85rem}
+.donebar button.solid{background:var(--accent);color:var(--accent-fg)}
+.empty{padding:22px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);margin-top:16px}
+footer{margin-top:28px;color:var(--muted);font-size:.8rem}
+@media (max-width:560px){details.card>summary{grid-template-columns:minmax(0,1fr)}.meta{justify-content:flex-start}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <h1>Linux Care Routine</h1>
+  <p class="sub">Commands for your Acer Swift Neo on Ubuntu 26.04: what each does, how to run it, how often. Mark each one done to see what is due.</p>
+  <div class="row">
+    <input type="search" id="q" placeholder="Search commands, purposes or topics (try: backup, update, docker)" aria-label="Search">
+    <button class="tbtn" id="view" type="button">Group by: frequency</button>
+    <button class="tbtn" id="theme" type="button" aria-label="Switch theme">Theme</button>
+  </div>
+  <div class="row" id="chips" role="group" aria-label="Filter by frequency"></div>
+</header>
+
+<div class="strip">
+  <div class="panel"><h2>Due now</h2><div class="big" id="dueN">0</div><p id="dueT">Recurring commands that are overdue or never run.</p></div>
+  <div class="panel"><h2>Setup done</h2><div class="big" id="onceN">0/0</div><p>One-time setup steps you have completed.</p></div>
+  <div class="panel routine"><h2>The 10-minute weekly routine</h2>
+    <ol><li><code>sudo apt update &amp;&amp; sudo apt full-upgrade</code></li><li><code>homekeeper status</code></li><li><code>homekeeper backup</code> (dry run, then <code>--run</code>)</li><li>Restart if asked</li></ol></div>
+</div>
+
+<main id="list"></main>
+<div class="empty" id="empty" hidden>No command matches. Clear the search or pick another filter.</div>
+<footer>Your "done" dates are saved in this browser only. Commands assume Ubuntu 26.04 LTS. Read a command before running it with sudo.</footer>
+</div>
+
+<script>
+(function(){
+  /* freq: once | daily | weekly | monthly | quarterly | asneeded ;  days = interval for recurring */
+  var FREQ={once:{label:'Once',days:0,order:0},daily:{label:'Daily',days:1,order:1},weekly:{label:'Weekly',days:7,order:2},monthly:{label:'Monthly',days:30,order:3},quarterly:{label:'Every 3 months',days:90,order:4},asneeded:{label:'When needed',days:0,order:5}};
+  var CATS=['First-time setup','Updates','Backup & cleanup','Health checks','Development','Dual boot & safety','Fixes (when needed)'];
+
+  var CMDS=[
+  /* ---------- ONCE ---------- */
+  {id:'s-tools',cat:0,f:'once',t:'Install the essential tools',effect:'change',
+   p:'Installs Git (version control), curl (download and API calls), build-essential (compilers needed by some libraries), and zip/unzip (SDKMAN needs them).',
+   c:'sudo apt update\nsudo apt install -y git curl build-essential unzip zip rsync',
+   n:'Safe to repeat: apt skips what is already installed.'},
+  {id:'s-git',cat:0,f:'once',t:'Tell Git who you are',effect:'change',
+   p:'Every commit records an author name and email. This sets them once for your whole account.',
+   c:'git config --global user.name "Your Name"\ngit config --global user.email "you@example.com"\ngit config --global init.defaultBranch main\ngit config --global --list',
+   n:'Use the email registered on GitHub or GitLab. Replace the placeholder values.'},
+  {id:'s-ssh',cat:0,f:'once',t:'Create an SSH key for GitHub',effect:'change',
+   p:'Lets you push code without typing a password. The private key stays on the laptop; you paste only the public key into GitHub.',
+   c:'ssh-keygen -t ed25519 -C "you@example.com"\ncat ~/.ssh/id_ed25519.pub\nssh -T git@github.com',
+   n:'Set a passphrase when asked. Never share the file without .pub. Back up ~/.ssh to an encrypted place, not a loose drive.'},
+  {id:'s-clock',cat:0,f:'once',t:'Make Windows and Ubuntu agree on the time',effect:'change',
+   p:'Windows keeps the hardware clock in local time and Linux uses UTC, so the time looks 5 h 30 min wrong after switching. This makes Linux use local time too.',
+   c:'sudo timedatectl set-timezone Asia/Kolkata\nsudo timedatectl set-local-rtc 1 --adjust-system-clock\nsudo timedatectl set-ntp true\ntimedatectl',
+   n:'You already did this once. If the time is wrong again, run it again and sync Windows from Settings > Time & language.'},
+  {id:'s-java',cat:0,f:'once',t:'Install SDKMAN, Java, Maven and Gradle',effect:'change',
+   p:'SDKMAN installs and switches between Java versions per project, and installs Maven and Gradle, all inside your home folder.',
+   c:'curl -s "https://get.sdkman.io" | bash\n# open a NEW terminal, then:\nsdk list java\nsdk install java 21.0.9-tem   # use an identifier shown in YOUR list\nsdk install maven\nsdk install gradle\njava -version && mvn -v',
+   n:'Pick the Java version your project targets. Press Tab after "sdk install java 21" to complete the exact name.'},
+  {id:'s-layout',cat:0,f:'once',t:'Create the folder layout',effect:'change',
+   p:'Creates ~/dev, ~/servers, ~/notes, ~/backups and friends, plus a global Git ignore list for build output and secrets.',
+   c:'homekeeper setup',
+   n:'Safe to repeat. It never overwrites existing files.'},
+  {id:'s-hk',cat:0,f:'once',t:'Install the homekeeper script',effect:'change',
+   p:'Puts the maintenance script on your PATH so you can type homekeeper from anywhere.',
+   c:'mkdir -p ~/.local/bin\ncp ~/Downloads/homekeeper ~/.local/bin/homekeeper\nchmod +x ~/.local/bin/homekeeper\nhomekeeper help',
+   n:'Open a new terminal if the command is not found.'},
+  {id:'s-docker',cat:0,f:'once',t:'Install Docker for local servers',effect:'change',
+   p:'Runs Kafka, PostgreSQL and other services in containers started from a compose file.',
+   c:'sudo apt install -y docker.io docker-compose-v2\nsudo usermod -aG docker $USER\n# log out and back in, then:\ndocker run --rm hello-world',
+   n:'Membership of the docker group equals root power on this laptop. Bind ports to 127.0.0.1 in compose files.'},
+  {id:'s-ufw',cat:5,f:'once',t:'Turn on the firewall',effect:'change',
+   p:'Blocks unsolicited incoming connections. A laptop that only makes outgoing connections needs no allowed ports.',
+   c:'sudo ufw default deny incoming\nsudo ufw default allow outgoing\nsudo ufw enable\nsudo ufw status verbose',
+   n:'Docker can publish ports around ufw. Use 127.0.0.1:PORT:PORT for private services.'},
+  {id:'s-timeshift',cat:2,f:'once',t:'Install Timeshift for system snapshots',effect:'change',
+   p:'Takes snapshots of system files so you can roll back a bad update. It does not back up your personal files.',
+   c:'sudo apt install -y timeshift\nsudo timeshift-gtk',
+   n:'Store snapshots on an external disk if you can; the same disk is better than nothing but is lost with it.'},
+
+  /* ---------- DAILY ---------- */
+  {id:'d-git',cat:4,f:'daily',t:'Commit and push before you stop work',effect:'change',
+   p:'Pushing is your backup for code. Unpushed work exists only on this laptop.',
+   c:'cd ~/dev/work/your-project\ngit status\ngit add -p\ngit commit -m "Describe the change"\ngit push',
+   n:'homekeeper status lists every repository that has uncommitted or unpushed work.'},
+
+  /* ---------- WEEKLY ---------- */
+  {id:'w-update',cat:1,f:'weekly',t:'Update everything',effect:'change',
+   p:'"update" refreshes the list of available software. "full-upgrade" installs the new versions, including kernels. Always in this order.',
+   c:'sudo apt update && sudo apt full-upgrade',
+   n:'Do not run it minutes before a demo, on low battery or on weak Wi-Fi. If interrupted: sudo dpkg --configure -a. Ubuntu installs security updates on its own daily; this weekly run adds the rest.'},
+  {id:'w-reboot',cat:1,f:'weekly',t:'Check whether a restart is needed',effect:'safe',
+   p:'A new kernel or core library only takes effect after a reboot.',
+   c:'[ -f /var/run/reboot-required ] && echo "Reboot needed" || echo "No reboot needed"\nuname -r',
+   n:'Restart when it says so, then test the speakers (see "After a kernel update").'},
+  {id:'w-status',cat:3,f:'weekly',t:'Machine health report',effect:'safe',
+   p:'Shows disk fullness, biggest folders, Docker usage, Git repositories with unpushed work, pending updates, and your last backup.',
+   c:'homekeeper status',
+   n:'Changes nothing. Act on any [warn] or [!!] line.'},
+  {id:'w-backup',cat:2,f:'weekly',t:'Back up your files to an external disk',effect:'care',
+   p:'Copies Documents, dev, notes, servers and Pictures with rsync. The first command is a dry run that only lists what would be copied.',
+   c:'homekeeper backup --dest /media/$USER/YOURDISK\nhomekeeper backup --dest /media/$USER/YOURDISK --run',
+   n:'It refuses a destination on the same disk as your home folder. Add --mirror only if you want deletions copied too, and dry-run it first. ~/.ssh is deliberately not copied.'},
+
+  /* ---------- MONTHLY ---------- */
+  {id:'m-clean',cat:2,f:'monthly',t:'Clean up disk space',effect:'care',
+   p:'Reports what can be cleaned, then with --apply asks before each step: apt cache, old logs, unused Docker data, old Maven target folders.',
+   c:'homekeeper clean\nhomekeeper clean --apply',
+   n:'Never deletes Downloads, documents or code. Do it sooner if the disk passes 85%.'},
+  {id:'m-fw',cat:1,f:'monthly',t:'Check for firmware updates',effect:'safe',
+   p:'Asks the Linux Vendor Firmware Service for updates to the SSD, touchpad and other devices. get-updates only lists them.',
+   c:'sudo fwupdmgr refresh\nsudo fwupdmgr get-updates\nsudo fwupdmgr update',
+   n:'Run the last line only if updates are listed. Keep the charger plugged in and do not power off during it.'},
+  {id:'m-sdk',cat:4,f:'monthly',t:'Update SDKMAN tools',effect:'change',
+   p:'Refreshes SDKMAN and shows newer Java, Maven and Gradle versions for the ones you use.',
+   c:'sdk selfupdate\nsdk update\nsdk upgrade',
+   n:'Check your project still builds after a Java or Maven change: mvn clean package.'},
+  {id:'m-windows',cat:5,f:'monthly',t:'Boot Windows and install its updates',effect:'change',
+   p:'Windows only updates while it runs. Boot it from the GRUB menu, run Windows Update, then restart.',
+   c:'# At the GRUB menu choose "Windows Boot Manager"\n# Settings > Windows Update > Check for updates',
+   n:'After a large update or a BIOS update, restart once and confirm GRUB still lists Ubuntu and Windows. Keep Fast Startup, hibernate and BitLocker off. Setting the PIN again afterwards is normal.'},
+  {id:'m-failed',cat:3,f:'monthly',t:'Look for failed services and errors',effect:'safe',
+   p:'Finds services that did not start and error messages from this boot.',
+   c:'systemctl list-units --failed\njournalctl -p err -b | tail -30',
+   n:'Known harmless noise on this laptop: ACPI "TSR5" thermal messages and the "Unknown key 0x55" keyboard lines.'},
+  {id:'m-autoremove',cat:1,f:'monthly',t:'Remove packages nothing needs',effect:'change',
+   p:'Drops leftover libraries and old kernels. GRUB keeps the newest ones as a fallback.',
+   c:'sudo apt autoremove --purge\nsudo apt clean',
+   n:'Read the list it shows before pressing y.'},
+  {id:'m-downloads',cat:2,f:'monthly',t:'Sort or empty the Downloads folder',effect:'care',
+   p:'Downloads is a landing zone, not storage. Move what matters to Documents or dev and delete the rest.',
+   c:'ls -lhS ~/Downloads | head -20\nfind ~/Downloads -type f -mtime +60',
+   n:'The first line shows the biggest files; the second lists files older than 60 days. Delete by hand after checking.'},
+  {id:'m-logins',cat:5,f:'monthly',t:'Review recent logins and open ports',effect:'safe',
+   p:'A quick security look: who logged in, and what is listening for connections.',
+   c:'last -n 10\nsudo ss -tulpn',
+   n:'On a laptop the listening list should be short. Investigate anything unexpected with dpkg -S /path/to/program.'},
+
+  /* ---------- QUARTERLY ---------- */
+  {id:'q-restore',cat:2,f:'quarterly',t:'Test restoring one file from the backup',effect:'safe',
+   p:'A backup you never restored is only a hope. Copy one file back to a temporary folder and open it.',
+   c:'mkdir -p ~/playground/restore-test\ncp "/media/$USER/YOURDISK/homekeeper-backup/Documents/SOME-FILE" ~/playground/restore-test/\nls -l ~/playground/restore-test',
+   n:'Pick a real file you care about.'},
+  {id:'q-efi',cat:5,f:'quarterly',t:'Back up the EFI boot folder',effect:'safe',
+   p:'Keeps a copy of the shared boot files in case an update damages them. Also do this after any BIOS or GRUB change.',
+   c:'mkdir -p ~/backups\nsudo tar -czf ~/backups/efi-$(date +%F).tar.gz -C /boot/efi .\nls -lh ~/backups',
+   n:'Copy the archive to the external disk too.'},
+  {id:'q-battery',cat:3,f:'quarterly',t:'Check battery health',effect:'safe',
+   p:'Shows design capacity versus current capacity so you can see wear over time.',
+   c:'upower -i $(upower -e | grep BAT) | grep -E "energy-full|energy-full-design|capacity"',
+   n:'Capacity below about 80% after a year or two is worth watching.'},
+  {id:'q-ssh',cat:5,f:'quarterly',t:'Review SSH keys and saved credentials',effect:'safe',
+   p:'Remove keys for machines you no longer use and old tokens from GitHub settings.',
+   c:'ls -l ~/.ssh\ngrep -c . ~/.ssh/known_hosts\nssh-add -l',
+   n:'In GitHub: Settings > SSH keys. Delete keys you do not recognise.'},
+  {id:'q-lynis',cat:5,f:'quarterly',t:'Run a security audit',effect:'safe',
+   p:'Lynis scans the system and lists hardening suggestions.',
+   c:'sudo apt install -y lynis\nsudo lynis audit system | tail -40',
+   n:'Treat suggestions as ideas, not orders.'},
+
+  /* ---------- WHEN NEEDED ---------- */
+  {id:'n-beforeinstall',cat:1,f:'asneeded',t:'Before installing any new software',effect:'safe',
+   p:'Refreshes the package list so apt installs the newest version and avoids "404 Not Found" errors.',
+   c:'sudo apt update\nsudo apt install PACKAGE',
+   n:'Replace PACKAGE with the real name. Search with: apt search KEYWORD.'},
+  {id:'n-kernel',cat:6,f:'asneeded',t:'After a kernel update: restart and test the speakers',effect:'safe',
+   p:'Your built-in speakers are silent because the RT722 amplifier is not switched on by the current driver. A kernel fix is the way out, so test after each new kernel.',
+   c:'uname -r\nwpctl status\nspeaker-test -c 2 -t wav -l 1',
+   n:'Headphones and Bluetooth work meanwhile. If speakers start working, nothing else is needed.'},
+  {id:'n-grub',cat:6,f:'asneeded',t:'Windows missing from the GRUB menu',effect:'change',
+   p:'GRUB only lists Windows when OS detection is enabled.',
+   c:'sudo nano /etc/default/grub   # set GRUB_DISABLE_OS_PROBER=false\nsudo update-grub',
+   n:'If the laptop boots straight to Windows, open BIOS (F2, supervisor password) > Boot and move ubuntu above Windows Boot Manager.'},
+  {id:'n-apt',cat:6,f:'asneeded',t:'apt says broken, locked or half-installed',effect:'change',
+   p:'Finishes interrupted installs and repairs dependencies.',
+   c:'sudo dpkg --configure -a\nsudo apt -f install\nsudo apt update --fix-missing',
+   n:'If it says another process holds the lock, wait a few minutes; the background updater may be running.'},
+  {id:'n-frozen',cat:6,f:'asneeded',t:'A program is frozen',effect:'change',
+   p:'Ask the program to quit politely; force it only if that fails.',
+   c:'pkill -f programname\npkill -9 -f programname',
+   n:'Whole desktop frozen: Ctrl+Alt+F3 for a text console, log in, kill the process, then Ctrl+Alt+F2 to return.'},
+  {id:'n-full',cat:6,f:'asneeded',t:'The disk is almost full',effect:'safe',
+   p:'Finds what takes the space, then run the clean-up.',
+   c:'df -h /\ndu -h --max-depth=1 ~ | sort -h | tail\nhomekeeper clean',
+   n:'Usual culprits: ~/.m2, Docker images, ~/.cache and old snaps.'},
+  {id:'n-timeshift',cat:2,f:'asneeded',t:'Take a snapshot before a risky change',effect:'change',
+   p:'Do this before a big upgrade, a kernel change or editing system files.',
+   c:'sudo timeshift --create --comments "before kernel test"',
+   n:'Restore with: sudo timeshift --restore.'},
+  {id:'n-bug',cat:6,f:'asneeded',t:'Collect data for a bug report',effect:'safe',
+   p:'Gathers sound and hardware information for the speaker bug or any other hardware problem.',
+   c:'sudo apt install -y alsa-utils inxi\nalsa-info --no-upload --output ~/alsa-info.txt\ninxi -Fxxxz',
+   n:'The matching upstream issue is thesofproject/linux issue 6040 (Acer Swift Pro SFP14-55). Add your model SFN14-55 and the rt722 SmartAmp lines there.'},
+  {id:'n-docker',cat:4,f:'asneeded',t:'Start and stop the local servers',effect:'change',
+   p:'Starts Kafka, PostgreSQL and anything else defined in the compose file, and stops them again.',
+   c:'cd ~/servers/kafka-postgres\ndocker compose up -d\ndocker compose ps\ndocker compose logs -f\ndocker compose down',
+   n:'down keeps named volumes and data. Add -v only if you want to delete the data.'},
+  {id:'n-java',cat:4,f:'asneeded',t:'Switch Java version for one project',effect:'change',
+   p:'Uses a different Java in the current terminal only, or pins one to a project folder.',
+   c:'sdk use java 17.0.17-tem\n# or, inside a project:\nsdk env init\nsdk env',
+   n:'sdk list java shows the exact identifiers.'}
+  ];
+
+  /* ---------- storage ---------- */
+  function sget(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function sset(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  var done={};try{done=JSON.parse(sget('lcr-done')||'{}')||{}}catch(e){done={}}
+  var state={q:'',freq:'all',view:sget('lcr-view')==='cat'?'cat':'freq'};
+  function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+  function daysSince(iso){var a=new Date(iso+'T00:00:00'),b=new Date(today()+'T00:00:00');return Math.round((b-a)/86400000)}
+  function status(c){
+    var F=FREQ[c.f],last=done[c.id];
+    if(c.f==='once'){return last?{k:'ok',t:'Done '+last}:{k:'never',t:'Not done yet'}}
+    if(c.f==='asneeded'){return last?{k:'never',t:'Last used '+last}:{k:'never',t:'Use when needed'}}
+    if(!last)return {k:'due',t:'Never run',due:true};
+    var d=daysSince(last);
+    if(d>=F.days*2)return {k:'over',t:'Overdue ('+d+' days ago)',due:true};
+    if(d>=F.days)return {k:'due',t:'Due ('+d+' days ago)',due:true};
+    var left=F.days-d;return {k:'ok',t:'OK, next in '+left+' day'+(left===1?'':'s')};
+  }
+
+  /* ---------- rendering ---------- */
+  var list=document.getElementById('list'),chips=document.getElementById('chips');
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+  var EFFECT={safe:['safe','Safe: changes nothing'],change:['change','Changes the system or your files'],care:['care','Read first: can copy or delete files']};
+
+  function matches(c){
+    if(state.freq==='due'){if(!status(c).due)return false}
+    else if(state.freq!=='all'&&c.f!==state.freq)return false;
+    if(state.q){var h=(c.t+' '+c.p+' '+c.c+' '+(c.n||'')+' '+CATS[c.cat]+' '+FREQ[c.f].label).toLowerCase();if(h.indexOf(state.q)<0)return false}
+    return true;
+  }
+
+  function card(c){
+    var st=status(c);
+    var d=el('details','card');d.id='c-'+c.id;
+    var s=el('summary');
+    s.appendChild(el('span','ttl',c.t));
+    var meta=el('span','meta');
+    meta.appendChild(el('span','badge f',FREQ[c.f].label));
+    meta.appendChild(el('span','badge '+st.k,st.t));
+    s.appendChild(meta);
+    s.appendChild(el('span','cat',CATS[c.cat]));
+    d.appendChild(s);
+    var b=el('div','cb');
+    b.appendChild(el('h4',null,'What it does'));b.appendChild(el('p',null,c.p));
+    b.appendChild(el('h4',null,'How to run it'));
+    var w=el('div','pw'),pre=el('pre'),code=el('code',null,c.c);pre.appendChild(code);w.appendChild(pre);
+    var cp=el('button','cp','Copy');cp.type='button';
+    cp.addEventListener('click',function(){
+      function ok(){cp.textContent='Copied';setTimeout(function(){cp.textContent='Copy'},1300)}
+      function fb(){var r=document.createRange();r.selectNodeContents(pre);var sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);cp.textContent='Selected';setTimeout(function(){cp.textContent='Copy'},1300)}
+      try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(c.c).then(ok,fb)}else{fb()}}catch(e){fb()}
+    });
+    w.appendChild(cp);b.appendChild(w);
+    var ef=EFFECT[c.effect];b.appendChild(el('span','effect '+ef[0],ef[1]));
+    if(c.n){b.appendChild(el('h4',null,'Good to know'));b.appendChild(el('p',null,c.n))}
+    b.appendChild(el('h4',null,'How often'));
+    var freqText={once:'Once. Run it again only if you reinstall or something breaks.',daily:'Every day you work on code.',weekly:'About once a week.',monthly:'About once a month.',quarterly:'About every three months.',asneeded:'Only in the situation described above.'}[c.f];
+    b.appendChild(el('p',null,freqText));
+    var bar=el('div','donebar');
+    var btn=el('button','solid',c.f==='once'?'Mark as done':(c.f==='asneeded'?'I used this today':'I ran this today'));btn.type='button';
+    btn.addEventListener('click',function(){done[c.id]=today();sset('lcr-done',JSON.stringify(done));render(c.id)});
+    bar.appendChild(btn);
+    if(done[c.id]){
+      var un=el('button',null,'Undo');un.type='button';
+      un.addEventListener('click',function(){delete done[c.id];sset('lcr-done',JSON.stringify(done));render(c.id)});
+      bar.appendChild(un);bar.appendChild(el('span',null,'Last: '+done[c.id]));
+    }
+    b.appendChild(bar);d.appendChild(b);
+    return d;
+  }
+
+  var openId=null;
+  function render(keepOpen){
+    openId=keepOpen||null;
+    var shown=CMDS.filter(matches);
+    list.textContent='';
+    var groups=[];
+    if(state.view==='freq'){
+      Object.keys(FREQ).sort(function(a,b){return FREQ[a].order-FREQ[b].order}).forEach(function(k){
+        groups.push({name:FREQ[k].label,note:{once:'First-time setup',daily:'every day you code',weekly:'about 10 minutes',monthly:'a longer tidy-up',quarterly:'deeper checks',asneeded:'situations, not schedules'}[k],items:shown.filter(function(c){return c.f===k})});
+      });
+    }else{
+      CATS.forEach(function(name,i){groups.push({name:name,note:'',items:shown.filter(function(c){return c.cat===i})})});
+    }
+    groups.forEach(function(g){
+      if(!g.items.length)return;
+      var h=el('h3','grp',g.name);if(g.note)h.appendChild(el('span',null,g.note));list.appendChild(h);
+      g.items.forEach(function(c){var d=card(c);if(c.id===openId)d.open=true;list.appendChild(d)});
+    });
+    document.getElementById('empty').hidden=shown.length>0;
+    // summary + chips
+    var due=CMDS.filter(function(c){return c.f!=='once'&&c.f!=='asneeded'&&status(c).due}).length;
+    document.getElementById('dueN').textContent=due;
+    document.getElementById('dueT').textContent=due?'Recurring commands that are overdue or never run. Tap "Due now" to see them.':'Nothing is due. Nice.';
+    var ones=CMDS.filter(function(c){return c.f==='once'}),od=ones.filter(function(c){return done[c.id]}).length;
+    document.getElementById('onceN').textContent=od+'/'+ones.length;
+    buildChips(due);
+    document.getElementById('view').textContent='Group by: '+(state.view==='freq'?'frequency':'topic');
+  }
+  function buildChips(due){
+    chips.textContent='';
+    var defs=[['all','All',CMDS.length],['due','Due now',due]];
+    Object.keys(FREQ).sort(function(a,b){return FREQ[a].order-FREQ[b].order}).forEach(function(k){defs.push([k,FREQ[k].label,CMDS.filter(function(c){return c.f===k}).length])});
+    defs.forEach(function(d){
+      var b=el('button','chip',d[1]);b.type='button';b.appendChild(el('small',null,String(d[2])));
+      b.setAttribute('aria-pressed',state.freq===d[0]?'true':'false');
+      b.addEventListener('click',function(){state.freq=d[0];render()});
+      chips.appendChild(b);
+    });
+  }
+
+  document.getElementById('q').addEventListener('input',function(e){state.q=e.target.value.trim().toLowerCase();render()});
+  document.getElementById('view').addEventListener('click',function(){state.view=state.view==='freq'?'cat':'freq';sset('lcr-view',state.view);render()});
+  var root=document.documentElement,saved=sget('lcr-theme');
+  if(saved==='dark'||saved==='light')root.setAttribute('data-theme',saved);
+  document.getElementById('theme').addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme');
+    if(!cur)cur=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+    var n=cur==='dark'?'light':'dark';root.setAttribute('data-theme',n);sset('lcr-theme',n);
+  });
+  render();
+  var first=document.querySelector('details.card');if(first)first.open=true;
+})();
+</script>
+
+</body></html>

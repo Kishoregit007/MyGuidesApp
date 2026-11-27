@@ -17,6 +17,8 @@ const SpeakingFluency = lazy(() => import('./SpeakingFluency.jsx'))
 const DailyPowerRoutine = lazy(() => import('./kp_daily_power_guide.jsx'))
 const InterviewPrep = lazy(() => import('./interview_preparation.jsx'))
 const HexawareTech = lazy(() => import('./hexaware-prep.jsx'))
+const LinuxZeroToHero = lazy(() => import('./LinuxZeroToHero.jsx'))
+const LinuxCareRoutine = lazy(() => import('./LinuxCareRoutine.jsx'))
 
 export const GUIDES = [
   {
@@ -60,6 +62,20 @@ export const GUIDES = [
         icon: '🗣️',
         description: 'Guide to improving speaking fluency and communication skills',
         component: SpeakingFluency
+      },
+      {
+        id: 'linux-zero-to-hero',
+        name: 'Linux Zero To Hero Guide',
+        icon: '🐧',
+        description: 'Comprehensive guide to mastering Linux from beginner to advanced',
+        component: LinuxZeroToHero
+      },
+      {
+        id: 'linux-care-routine',
+        name: 'Linux Care Routine',
+        icon: '🛡️',
+        description: 'Guide to maintaining and optimizing your Linux system',
+        component: LinuxCareRoutine
       }
     ]
   },
