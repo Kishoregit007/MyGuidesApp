@@ -19,6 +19,10 @@ const InterviewPrep = lazy(() => import('./interview_preparation.jsx'))
 const HexawareTech = lazy(() => import('./hexaware-prep.jsx'))
 const LinuxZeroToHero = lazy(() => import('./LinuxZeroToHero.jsx'))
 const LinuxCareRoutine = lazy(() => import('./LinuxCareRoutine.jsx'))
+const HomeKeeperGuide = lazy(() => import('./Homekeeper.jsx'))
+const HomekeeperGuidemd = lazy(() =>
+  import('./MarkdownGuide.jsx').then(module => ({ default: module.HomekeeperGuide }))
+)
 
 export const GUIDES = [
   {
@@ -76,6 +80,20 @@ export const GUIDES = [
         icon: '🛡️',
         description: 'Guide to maintaining and optimizing your Linux system',
         component: LinuxCareRoutine
+      },
+      {
+        id: 'homekeeper-guide-html',
+        name: 'Homekeeper Guide (HTML)',
+        icon: '🏠',
+        description: 'Maintenance script guide for your Acer Swift Neo (HTML version)',
+        component: HomeKeeperGuide
+      },
+      {
+        id: 'homekeeper-guide',
+        name: 'Homekeeper Guide',
+        icon: '🏠',
+        description: 'Maintenance script guide for your Acer Swift Neo',
+        component: HomekeeperGuidemd
       }
     ]
   },

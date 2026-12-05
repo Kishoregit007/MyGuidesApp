@@ -1,0 +1,431 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Homekeeper Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{
+  --bg:#f5f3f7; --surface:#ffffff; --fg:#1d1722; --muted:#625a6b; --line:#dcd6e2;
+  --accent:#8a2f6f; --accent-fg:#ffffff; --accent-soft:#f0dfea;
+  --code-bg:#1f1626; --code-fg:#efe6f4;
+  --good:#1d7a4d; --good-bg:#dff1e7; --warn:#9a5b00; --warn-bg:#fbefd9; --bad:#a3262a; --bad-bg:#f8dfe0; --note-bg:#ece7f3;
+  --font-body:ui-sans-serif,system-ui,-apple-system,"Segoe UI","Ubuntu","Noto Sans",Roboto,Helvetica,Arial,sans-serif;
+  --font-mono:ui-monospace,"Ubuntu Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#17101c; --surface:#211828; --fg:#efe9f3; --muted:#a99db3; --line:#3a2d44;
+    --accent:#f0955b; --accent-fg:#1a0f12; --accent-soft:#3a2430;
+    --code-bg:#0f0a13; --code-fg:#efe6f4;
+    --good:#5fd39b; --good-bg:#1b3328; --warn:#f1b660; --warn-bg:#3a2c16; --bad:#f08a8d; --bad-bg:#3d1f21; --note-bg:#2b2036; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17101c; --surface:#211828; --fg:#efe9f3; --muted:#a99db3; --line:#3a2d44;
+  --accent:#f0955b; --accent-fg:#1a0f12; --accent-soft:#3a2430;
+  --code-bg:#0f0a13; --code-fg:#efe6f4;
+  --good:#5fd39b; --good-bg:#1b3328; --warn:#f1b660; --warn-bg:#3a2c16; --bad:#f08a8d; --bad-bg:#3d1f21; --note-bg:#2b2036; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.6;margin:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 56px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.wrap{max-width:900px;margin:0 auto}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0 0}
+h1{font-size:1.4rem;line-height:1.2;margin:0;text-wrap:balance}
+.sub{color:var(--muted);font-size:.88rem;margin:2px 0 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+input[type=search]{flex:1 1 220px;min-width:0;font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg)}
+button{font:inherit;cursor:pointer}
+.tbtn{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--fg);font-size:.84rem}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;margin-top:10px;scrollbar-width:thin}
+nav.tabs button{flex:0 0 auto;border:0;background:transparent;color:var(--muted);padding:9px 14px;border-bottom:3px solid transparent;font-size:.92rem;white-space:nowrap}
+nav.tabs button[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+section.pane{display:none;padding-top:18px}
+section.pane.on{display:block}
+h2{font-size:1.25rem;margin:0 0 6px;text-wrap:balance}
+h3{font-size:1rem;margin:20px 0 6px}
+p{margin:6px 0 10px;max-width:70ch}
+ul,ol{padding-left:1.3rem;margin:6px 0 12px;max-width:70ch}
+li{margin:4px 0}
+code{font-family:var(--font-mono);font-size:.88em;background:var(--note-bg);padding:1px 5px;border-radius:4px}
+.pw{position:relative;margin:8px 0 12px}
+pre{margin:0;background:var(--code-bg);color:var(--code-fg);border-radius:8px;padding:12px 14px;overflow-x:auto;font-family:var(--font-mono);font-size:.84rem;line-height:1.55}
+pre code{background:none;padding:0;font-size:inherit}
+.cp{position:absolute;top:6px;right:6px;padding:3px 9px;font-size:.72rem;border:1px solid #5a4a66;border-radius:5px;background:#2c2036;color:#efe6f4}
+.callout{border-left:4px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;max-width:70ch}
+.callout.warn{border-color:var(--warn);background:var(--warn-bg)}
+.callout.good{border-color:var(--good);background:var(--good-bg)}
+.callout p{margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:12px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+.card b{display:block;margin-bottom:2px}
+.card p{margin:2px 0;font-size:.9rem;color:var(--muted)}
+.tw{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--note-bg);font-size:.78rem;letter-spacing:.05em;text-transform:uppercase}
+details.q{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:0 0 8px}
+details.q>summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none}
+details.q>summary::-webkit-details-marker{display:none}
+details.q>summary::before{content:"+ ";color:var(--accent)}
+details.q[open]>summary::before{content:"\2212  "}
+details.q[open]>summary{border-bottom:1px solid var(--line)}
+details.q .in{padding:4px 14px 10px}
+.tag{display:inline-block;font-size:.72rem;padding:1px 8px;border-radius:999px;margin-left:6px;font-weight:600;vertical-align:middle}
+.tag.safe{background:var(--good-bg);color:var(--good)}
+.tag.care{background:var(--warn-bg);color:var(--warn)}
+.out{font-family:var(--font-mono);font-size:.82rem}
+.empty{padding:18px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);margin-top:14px}
+mark{background:var(--warn-bg);color:inherit;border-radius:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <h1>Homekeeper Guide</h1>
+  <p class="sub">Your own maintenance script for the Acer Swift Neo (Ubuntu 26.04). Version 1.0. Read it once, then come back when you need a command.</p>
+  <div class="row">
+    <input type="search" id="q" placeholder="Search this guide (try: backup, restore, same disk, config)" aria-label="Search this guide">
+    <button class="tbtn" id="theme" type="button">Theme</button>
+  </div>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Guide sections"></nav>
+</header>
+
+<main>
+<!-- ============ OVERVIEW ============ -->
+<section class="pane" id="p-overview" data-title="Overview">
+  <h2>What homekeeper is</h2>
+  <p>One script with four jobs: build your folder layout, report the health of the machine, back up your files to another disk, and clean out clutter. It does not run by itself. You run it when you choose to.</p>
+  <div class="grid">
+    <div class="card"><b>setup</b><p>Creates the folders, short README notes and a global Git ignore list. Safe to repeat.</p></div>
+    <div class="card"><b>status</b><p>One-screen health report. Changes nothing.</p></div>
+    <div class="card"><b>backup</b><p>Copies your important folders to an external disk with rsync. Dry run unless you add <code>--run</code>.</p></div>
+    <div class="card"><b>clean</b><p>Shows what can be cleaned. With <code>--apply</code> it asks before each step.</p></div>
+  </div>
+  <h3>Safety rules built in</h3>
+  <ul>
+    <li>Nothing is copied or deleted unless you add <code>--run</code> (backup) or <code>--apply</code> (clean).</li>
+    <li>Downloads, documents and code are never deleted by the script. Downloads, the Maven cache and Trash are only reported.</li>
+    <li>A backup to the same disk as your home folder is refused, because a disk failure would lose both copies.</li>
+    <li><code>~/.ssh</code> is deliberately not backed up. Keep SSH keys in an encrypted place of your own.</li>
+  </ul>
+  <h3>Where things live</h3>
+  <div class="tw"><table>
+    <tr><th>What</th><th>Path</th></tr>
+    <tr><td>The script</td><td><code>~/.local/bin/homekeeper</code></td></tr>
+    <tr><td>Optional settings file</td><td><code>~/.config/homekeeper.conf</code></td></tr>
+    <tr><td>Last-backup timestamp</td><td><code>~/.local/state/homekeeper/last-backup</code></td></tr>
+    <tr><td>Backup copy on the external disk</td><td><code>YOURDISK/homekeeper-backup/</code></td></tr>
+    <tr><td>Global Git ignore list</td><td><code>~/.config/git/ignore</code></td></tr>
+  </table></div>
+  <div class="callout"><p><b>Your routine in one line:</b> weekly, run <code>homekeeper status</code>, then a backup dry run, then the real backup. Monthly, run <code>homekeeper clean</code>.</p></div>
+</section>
+
+<!-- ============ INSTALL ============ -->
+<section class="pane" id="p-install" data-title="Install">
+  <h2>Install or reinstall</h2>
+  <p>The file was delivered to your Downloads folder. These commands put it where your terminal can find it.</p>
+  <div class="pw"><pre><code>mkdir -p ~/.local/bin
+cp ~/Downloads/homekeeper ~/.local/bin/homekeeper
+chmod +x ~/.local/bin/homekeeper
+sudo apt install -y rsync
+homekeeper help</code></pre></div>
+  <ul>
+    <li><b>mkdir -p</b> creates the folder (no error if it exists).</li>
+    <li><b>cp</b> copies the script there. <b>chmod +x</b> marks it as runnable.</li>
+    <li><b>rsync</b> is the copy tool the backup uses.</li>
+  </ul>
+  <div class="callout good"><p>If <code>homekeeper</code> says "command not found", open a new terminal. Ubuntu adds <code>~/.local/bin</code> to your PATH only for terminals started after that folder exists.</p></div>
+  <h3>First run</h3>
+  <div class="pw"><pre><code>homekeeper setup
+homekeeper status</code></pre></div>
+  <h3>Update the script later</h3>
+  <p>Copy a newer file over the old one with the same <code>cp</code> command. Your settings file and backup history are separate, so nothing is lost.</p>
+  <h3>Check the version</h3>
+  <div class="pw"><pre><code>homekeeper --version</code></pre></div>
+  <h3>Remove it</h3>
+  <div class="pw"><pre><code>rm ~/.local/bin/homekeeper
+rm -r ~/.local/state/homekeeper
+rm -f ~/.config/homekeeper.conf</code></pre></div>
+  <p>Your folders and backups are not touched.</p>
+</section>
+
+<!-- ============ COMMANDS ============ -->
+<section class="pane" id="p-commands" data-title="Commands">
+  <h2>Every command</h2>
+
+  <details class="q" open><summary>homekeeper setup <span class="tag safe">safe to repeat</span></summary><div class="in">
+    <p><b>Purpose:</b> create the folder layout once, so everything has a place.</p>
+    <div class="pw"><pre><code>homekeeper setup</code></pre></div>
+    <p><b>It creates</b> (only what is missing): Documents, Downloads, Pictures, Music, Videos; <code>dev/work</code>, <code>dev/personal</code>, <code>dev/learning</code>, <code>dev/tools</code>; <code>servers/data</code>; notes, backups, playground; <code>~/.local/bin</code>.</p>
+    <p><b>It also writes</b> a README in <code>~/dev</code> and <code>~/servers</code>, and the global Git ignore list (build folders, <code>node_modules/</code>, <code>.env</code>, keys, logs). Existing files are never overwritten, so your own edits are safe.</p>
+    <p><b>Output:</b> <code>created</code> for new items, <code>exists</code> for ones already there.</p>
+  </div></details>
+
+  <details class="q" open><summary>homekeeper status <span class="tag safe">changes nothing</span></summary><div class="in">
+    <p><b>Purpose:</b> a one-screen health check.</p>
+    <div class="pw"><pre><code>homekeeper status</code></pre></div>
+    <div class="tw"><table>
+      <tr><th>Section</th><th>What it tells you</th><th>Act when</th></tr>
+      <tr><td>Disk</td><td>Size, used, free and % of the root disk</td><td><code>[!!]</code> at 85% or more: run <code>homekeeper clean</code></td></tr>
+      <tr><td>Biggest places</td><td>Size of dev, servers, Documents, Pictures, Videos, Downloads, .m2, .gradle, .cache, snap, .sdkman</td><td>One folder is far bigger than expected</td></tr>
+      <tr><td>Docker</td><td>Images, containers and volumes space (<code>docker system df</code>)</td><td>Reclaimable space is large: run clean</td></tr>
+      <tr><td>Git repositories</td><td>Repos under <code>~/dev</code> (4 levels deep) with uncommitted changes or unpushed commits</td><td>Any <code>[warn]</code>: commit and push. "No remote" means the code exists only on this laptop</td></tr>
+      <tr><td>Updates</td><td>Number of upgradable packages, reboot-required flag, running kernel</td><td>Updates waiting or reboot pending</td></tr>
+      <tr><td>Backup</td><td>Days since the last real backup</td><td><code>[warn]</code> after 7 days: back up</td></tr>
+    </table></div>
+    <div class="callout"><p>The update count comes from the last <code>sudo apt update</code>. If you have not run it recently, run it first so the number is fresh.</p></div>
+    <h3>Reading the markers</h3>
+    <ul><li><code>[ok]</code> fine. <code>[warn]</code> needs attention soon. <code>[!!]</code> needs attention now. Grey lines are information only.</li></ul>
+  </div></details>
+
+  <details class="q" open><summary>homekeeper backup <span class="tag care">copies files</span></summary><div class="in">
+    <p><b>Purpose:</b> copy your important folders to an external disk.</p>
+    <h3>Step 1. Find your disk</h3>
+    <p>Plug it in. It mounts under <code>/media/YOURNAME/DISKLABEL</code>.</p>
+    <div class="pw"><pre><code>ls /media/$USER/
+df -h | grep media</code></pre></div>
+    <h3>Step 2. Dry run (always first)</h3>
+    <div class="pw"><pre><code>homekeeper backup --dest /media/$USER/YOURDISK</code></pre></div>
+    <p>Lists what would be copied. Nothing is written. Lines starting with <code>&gt;f</code> are files that would be copied.</p>
+    <h3>Step 3. Real run</h3>
+    <div class="pw"><pre><code>homekeeper backup --dest /media/$USER/YOURDISK --run</code></pre></div>
+    <p>On success it prints <code>Backup finished</code> and records the time, which <code>status</code> then reports.</p>
+    <h3>Options</h3>
+    <div class="tw"><table>
+      <tr><th>Option</th><th>Meaning</th></tr>
+      <tr><td><code>--dest PATH</code></td><td>Where to back up. Not needed if <code>BACKUP_DEST</code> is set in your config</td></tr>
+      <tr><td><code>--run</code></td><td>Actually copy. Without it, only a dry run</td></tr>
+      <tr><td><code>--mirror</code></td><td>Also delete from the backup what you deleted from the laptop. Dry-run it first and use it sparingly</td></tr>
+      <tr><td><code>--allow-same-disk</code></td><td>Permit a destination on the laptop's own disk. Not a real backup</td></tr>
+    </table></div>
+    <h3>What is copied</h3>
+    <p>Documents, dev, notes, servers and Pictures (folders that do not exist are skipped). Skipped inside them: <code>target/</code>, <code>node_modules/</code>, <code>.gradle/</code>, <code>__pycache__/</code>, <code>.cache/</code>, because they are rebuilt from source.</p>
+    <p>By default it only adds and updates files, so a file you delete from the laptop stays in the backup. That is a safety net against accidental deletes.</p>
+    <div class="callout warn"><p>Before backing up, push your code with <code>git push</code>. Git is your second copy of code. Then the disk is the third.</p></div>
+  </div></details>
+
+  <details class="q" open><summary>homekeeper clean <span class="tag care">asks before deleting</span></summary><div class="in">
+    <p><b>Purpose:</b> free disk space safely.</p>
+    <h3>Step 1. Report</h3>
+    <div class="pw"><pre><code>homekeeper clean</code></pre></div>
+    <p>Shows sizes only: apt cache, system logs, Docker reclaimable space, old Maven <code>target/</code> folders, Downloads older than 60 days, the <code>.m2</code> cache and Trash.</p>
+    <h3>Step 2. Clean, with questions</h3>
+    <div class="pw"><pre><code>homekeeper clean --apply</code></pre></div>
+    <div class="tw"><table>
+      <tr><th>Question</th><th>What happens if you answer y</th></tr>
+      <tr><td>Clear the apt cache and remove unneeded packages</td><td><code>sudo apt clean</code> and <code>sudo apt autoremove --purge</code> (asks for your password)</td></tr>
+      <tr><td>Shrink system logs to 300M</td><td><code>sudo journalctl --vacuum-size=300M</code></td></tr>
+      <tr><td>Docker prune</td><td><code>docker system prune -f</code> removes stopped containers, unused networks and dangling images. Named volumes with your data are kept</td></tr>
+      <tr><td>Delete old target/ folders</td><td>Only folders next to a <code>pom.xml</code>, untouched for 30+ days. <code>mvn package</code> rebuilds them</td></tr>
+    </table></div>
+    <p>Answer <b>n</b> (or just press Enter) to skip any step. The default is no.</p>
+    <p><b>Never touched:</b> Downloads, Documents, code, <code>~/.m2</code>, and Trash. Empty Trash from the Files app.</p>
+  </div></details>
+
+  <details class="q"><summary>homekeeper help / --version</summary><div class="in">
+    <div class="pw"><pre><code>homekeeper help
+homekeeper --version</code></pre></div>
+    <p>Prints the command list or the version. A mistyped command prints the help and exits.</p>
+  </div></details>
+</section>
+
+<!-- ============ ROUTINE ============ -->
+<section class="pane" id="p-routine" data-title="Routine">
+  <h2>When to run what</h2>
+  <div class="tw"><table>
+    <tr><th>How often</th><th>Command</th><th>Why</th></tr>
+    <tr><td>Once</td><td><code>homekeeper setup</code></td><td>Create folders and the Git ignore list</td></tr>
+    <tr><td>Weekly</td><td><code>homekeeper status</code></td><td>Spot full disks, unpushed code, pending updates</td></tr>
+    <tr><td>Weekly</td><td><code>homekeeper backup --dest ...</code> then <code>--run</code></td><td>Keep a copy on a second disk</td></tr>
+    <tr><td>Monthly</td><td><code>homekeeper clean</code> then <code>--apply</code></td><td>Reclaim space safely</td></tr>
+    <tr><td>When disk is 85%+</td><td><code>homekeeper clean --apply</code></td><td>The status report will tell you</td></tr>
+    <tr><td>Before a big change</td><td><code>homekeeper backup --run</code></td><td>Before upgrades, BIOS updates, repartitioning</td></tr>
+  </table></div>
+  <h3>Weekly routine, step by step (about 10 minutes)</h3>
+  <ol>
+    <li><code>sudo apt update &amp;&amp; sudo apt full-upgrade</code> and restart if asked.</li>
+    <li><code>homekeeper status</code>. Fix any <code>[warn]</code> or <code>[!!]</code>.</li>
+    <li>Commit and push any repositories it listed.</li>
+    <li>Plug in the backup disk. Run the dry run, glance at it, then the same command with <code>--run</code>.</li>
+    <li>Eject the disk from the Files app before unplugging it.</li>
+  </ol>
+  <h3>Monthly add-on</h3>
+  <ol>
+    <li><code>homekeeper clean</code> and read the report.</li>
+    <li><code>homekeeper clean --apply</code> and answer the questions.</li>
+    <li>Test one file restore (see the Restore tab).</li>
+  </ol>
+  <div class="callout"><p>Want a reminder? Put a repeating event in your phone calendar for Sunday evening: "Laptop weekly routine". Scheduled automation is possible, but a manual backup that needs your disk plugged in works best when you are present.</p></div>
+</section>
+
+<!-- ============ SETTINGS ============ -->
+<section class="pane" id="p-settings" data-title="Settings">
+  <h2>Change the settings</h2>
+  <p>You do not need to edit the script. Create <code>~/.config/homekeeper.conf</code> and put plain shell lines in it. They override the defaults.</p>
+  <div class="pw"><pre><code>nano ~/.config/homekeeper.conf</code></pre></div>
+  <p>Example contents:</p>
+  <div class="pw"><pre><code>BACKUP_DEST="/media/YOURNAME/YOURDISK"
+DISK_WARN_PERCENT=80
+BACKUP_SOURCES=("$HOME/Documents" "$HOME/dev" "$HOME/notes" "$HOME/servers" "$HOME/Pictures" "$HOME/Music")</code></pre></div>
+  <p>Save in nano with Ctrl+O, Enter, then exit with Ctrl+X. With <code>BACKUP_DEST</code> set you can run just <code>homekeeper backup</code> and <code>homekeeper backup --run</code>.</p>
+  <h3>All settings</h3>
+  <div class="tw"><table>
+    <tr><th>Name</th><th>Default</th><th>Meaning</th></tr>
+    <tr><td><code>DISK_WARN_PERCENT</code></td><td>85</td><td>Root disk fullness that triggers a warning</td></tr>
+    <tr><td><code>TARGET_OLD_DAYS</code></td><td>30</td><td>Maven target folders older than this count as old</td></tr>
+    <tr><td><code>DOWNLOADS_OLD_DAYS</code></td><td>60</td><td>Downloads older than this are reported, never deleted</td></tr>
+    <tr><td><code>JOURNAL_KEEP</code></td><td>300M</td><td>Log size kept when cleaning</td></tr>
+    <tr><td><code>DEV_SEARCH_DEPTH</code></td><td>4</td><td>How deep under <code>~/dev</code> to look for Git repos</td></tr>
+    <tr><td><code>BACKUP_DEST</code></td><td>empty</td><td>Default backup destination</td></tr>
+    <tr><td><code>BACKUP_SOURCES</code></td><td>Documents, dev, notes, servers, Pictures</td><td>Folders to back up</td></tr>
+    <tr><td><code>BACKUP_EXCLUDES</code></td><td>target/, node_modules/, .gradle/, __pycache__/, .cache/</td><td>Never copied</td></tr>
+  </table></div>
+  <div class="callout warn"><p>A typo in the config file can stop the script. If homekeeper behaves oddly after an edit, rename the file (<code>mv ~/.config/homekeeper.conf ~/.config/homekeeper.conf.off</code>) and try again.</p></div>
+</section>
+
+<!-- ============ RESTORE ============ -->
+<section class="pane" id="p-restore" data-title="Restore">
+  <h2>Getting files back</h2>
+  <p>The backup is a plain folder copy, so you can open it in the Files app and drag out what you need. No special tool is required.</p>
+  <h3>Restore one file</h3>
+  <div class="pw"><pre><code>mkdir -p ~/playground/restore
+cp "/media/$USER/YOURDISK/homekeeper-backup/Documents/FILE.pdf" ~/playground/restore/</code></pre></div>
+  <h3>Restore a whole folder (for example dev)</h3>
+  <p>Preview first, then copy. This never deletes anything on the laptop.</p>
+  <div class="pw"><pre><code>rsync -avhn /media/$USER/YOURDISK/homekeeper-backup/dev/ ~/dev/
+rsync -avh  /media/$USER/YOURDISK/homekeeper-backup/dev/ ~/dev/</code></pre></div>
+  <p>The first line (<code>-n</code>) is a dry run. After restoring code, rebuild what was excluded: <code>mvn package</code>, <code>npm ci</code>.</p>
+  <h3>On a fresh Ubuntu install</h3>
+  <ol>
+    <li>Install the tools from the Linux Care Routine page, then homekeeper.</li>
+    <li>Run <code>homekeeper setup</code> to recreate the folders.</li>
+    <li>Plug in the disk and use the rsync restore above for each folder.</li>
+    <li>Recreate your SSH key and add it to GitHub. It was not in the backup on purpose.</li>
+  </ol>
+  <div class="callout good"><p>Do a test restore of one file every few months. A backup you have never restored is only a hope.</p></div>
+</section>
+
+<!-- ============ TROUBLE ============ -->
+<section class="pane" id="p-trouble" data-title="Troubleshooting">
+  <h2>When something goes wrong</h2>
+  <details class="q"><summary>homekeeper: command not found</summary><div class="in">
+    <p>Open a new terminal. If it persists, check the file exists and is runnable:</p>
+    <div class="pw"><pre><code>ls -l ~/.local/bin/homekeeper
+echo $PATH</code></pre></div>
+    <p>The PATH must include <code>/home/YOURNAME/.local/bin</code>. If the file is missing, repeat the Install tab.</p>
+  </div></details>
+  <details class="q"><summary>Permission denied</summary><div class="in">
+    <div class="pw"><pre><code>chmod +x ~/.local/bin/homekeeper</code></pre></div>
+  </div></details>
+  <details class="q"><summary>"is on the SAME disk as your home folder"</summary><div class="in">
+    <p>The destination is on the laptop's own SSD. Plug in an external drive and use its <code>/media/$USER/...</code> path. Only use <code>--allow-same-disk</code> for a temporary copy you understand is not a backup.</p>
+  </div></details>
+  <details class="q"><summary>"Destination does not exist or is not writable"</summary><div class="in">
+    <ul>
+      <li>Is the disk plugged in and visible in the Files app? Click it once to mount it.</li>
+      <li>Check the exact name: <code>ls /media/$USER/</code>. Names with spaces need quotes: <code>--dest "/media/$USER/My Disk"</code>.</li>
+      <li>NTFS or exFAT disks from Windows work. If it is read-only, Windows may have left it flagged; boot Windows, safely eject it there and retry.</li>
+    </ul>
+  </div></details>
+  <details class="q"><summary>rsync is not installed</summary><div class="in">
+    <div class="pw"><pre><code>sudo apt install -y rsync</code></pre></div>
+  </div></details>
+  <details class="q"><summary>Backup finished with errors</summary><div class="in">
+    <p>Scroll up and read the lines mentioning "rsync:" or "failed". Common causes: the disk was unplugged mid-copy, a file is unreadable, or the disk is full (<code>df -h /media/$USER/YOURDISK</code>). Fix it and run the same command again. rsync resumes and only copies the remainder.</p>
+    <p>On a FAT32 disk, files over 4 GB cannot be stored. Use an ext4 or exFAT disk instead.</p>
+  </div></details>
+  <details class="q"><summary>Docker section says "not installed or not running"</summary><div class="in">
+    <p>Docker is missing, stopped, or your user is not in the docker group yet. After <code>sudo usermod -aG docker $USER</code> you must log out and back in.</p>
+  </div></details>
+  <details class="q"><summary>Status shows "No Git repositories found yet"</summary><div class="in">
+    <p>It only scans <code>~/dev</code>, four folders deep. A project sitting elsewhere, such as Downloads, is not checked. Move it under <code>~/dev/personal</code> or <code>~/dev/work</code>.</p>
+  </div></details>
+  <details class="q"><summary>A repository says "no remote/upstream set"</summary><div class="in">
+    <p>It has commits but no GitHub copy. Create an empty repository on GitHub, then:</p>
+    <div class="pw"><pre><code>cd ~/dev/personal/PROJECT
+git remote add origin git@github.com:USER/REPO.git
+git push -u origin main</code></pre></div>
+    <p>Check your employer's rules before putting work code on a personal GitHub account.</p>
+  </div></details>
+  <details class="q"><summary>Disk is full and clean did not free much</summary><div class="in">
+    <p>Find the large folders:</p>
+    <div class="pw"><pre><code>du -h --max-depth=1 ~ | sort -h | tail
+du -h --max-depth=1 ~/.cache ~/.m2 ~/.sdkman 2>/dev/null | sort -h | tail</code></pre></div>
+    <p>Typical culprits are Docker images (<code>docker image ls</code>), the Maven cache, old videos and Downloads. Decide by hand what to delete. The script reports these on purpose and never removes them for you.</p>
+  </div></details>
+  <details class="q"><summary>I broke the script while editing</summary><div class="in">
+    <p>Copy the original again from Downloads (see Install). If the file is gone, ask Claude to generate it again.</p>
+    <p>Syntax check without running it: <code>bash -n ~/.local/bin/homekeeper</code>. No output means no syntax errors.</p>
+  </div></details>
+</section>
+</main>
+<div class="empty" id="empty" hidden>No section matches your search.</div>
+</div>
+
+<script>
+(function(){
+  function sget(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function sset(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  var panes=[].slice.call(document.querySelectorAll('section.pane'));
+  var tabs=document.getElementById('tabs');
+  var names=panes.map(function(p){return p.id.slice(2)});
+  function show(name,fromHash){
+    if(names.indexOf(name)<0)name='overview';
+    panes.forEach(function(p){p.classList.toggle('on',p.id==='p-'+name)});
+    [].forEach.call(tabs.children,function(b){b.setAttribute('aria-selected',b.dataset.n===name?'true':'false')});
+    sset('hk-tab',name);
+    if(!fromHash){try{history.replaceState(null,'','#'+name)}catch(e){}}
+    var cur=tabs.querySelector('[aria-selected=true]');if(cur&&cur.scrollIntoView)cur.scrollIntoView({block:'nearest',inline:'center'});
+    window.scrollTo(0,0);
+  }
+  panes.forEach(function(p){
+    var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.dataset.n=p.id.slice(2);b.textContent=p.dataset.title;
+    b.addEventListener('click',function(){document.getElementById('q').value='';clearSearch();show(b.dataset.n)});
+    tabs.appendChild(b);
+  });
+  // copy buttons
+  [].forEach.call(document.querySelectorAll('.pw'),function(w){
+    var pre=w.querySelector('pre'),b=document.createElement('button');b.type='button';b.className='cp';b.textContent='Copy';
+    b.addEventListener('click',function(){
+      var t=pre.innerText.replace(/\n$/,'');
+      function ok(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1300)}
+      function fb(){var r=document.createRange();r.selectNodeContents(pre);var s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected';setTimeout(function(){b.textContent='Copy'},1300)}
+      try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}}catch(e){fb()}
+    });
+    w.appendChild(b);
+  });
+  // search: show every pane with a match, hide the rest; open matching details
+  var q=document.getElementById('q'),empty=document.getElementById('empty');
+  function clearSearch(){
+    empty.hidden=true;
+    panes.forEach(function(p){p.style.display=''});
+    [].forEach.call(document.querySelectorAll('details.q'),function(d){d.style.display=''});
+  }
+  q.addEventListener('input',function(){
+    var s=q.value.trim().toLowerCase();
+    if(!s){clearSearch();show(sget('hk-tab')||'overview',true);return}
+    var any=false;
+    panes.forEach(function(p){
+      var hit=false,ds=p.querySelectorAll('details.q');
+      if(ds.length){
+        [].forEach.call(ds,function(d){var m=d.textContent.toLowerCase().indexOf(s)>=0;d.style.display=m?'':'none';if(m){d.open=true;hit=true}});
+      }else{hit=p.textContent.toLowerCase().indexOf(s)>=0}
+      p.style.display=hit?'block':'none';if(hit)any=true;
+    });
+    [].forEach.call(tabs.children,function(b){b.setAttribute('aria-selected','false')});
+    empty.hidden=any;
+  });
+  var root=document.documentElement,sv=sget('hk-theme');
+  if(sv==='dark'||sv==='light')root.setAttribute('data-theme',sv);
+  document.getElementById('theme').addEventListener('click',function(){
+    var c=root.getAttribute('data-theme');
+    if(!c)c=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+    var n=c==='dark'?'light':'dark';root.setAttribute('data-theme',n);sset('hk-theme',n);
+  });
+  window.addEventListener('hashchange',function(){var h=location.hash.slice(1);if(names.indexOf(h)>=0){q.value='';clearSearch();show(h,true)}});
+  var h0=location.hash.slice(1);
+  show(names.indexOf(h0)>=0?h0:(sget('hk-tab')||'overview'),true);
+})();
+</script>
+
+</body></html>
