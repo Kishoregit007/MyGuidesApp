@@ -404,7 +404,7 @@ export default function DomainMasteryCourse() {
       fontFamily: "'Inter', 'Segoe UI', sans-serif",
       color: T.body,
       padding: "16px",
-      maxWidth: "480px",
+      maxWidth: "1100px",
       margin: "0 auto",
     }}>
 

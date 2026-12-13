@@ -5308,7 +5308,7 @@ export default function InterviewQA() {
       fontFamily: "\'Inter\',\'Segoe UI\',sans-serif",
       color: "#c8d0de",
       padding: "14px",
-      maxWidth: "520px",
+      maxWidth: "1100px",
       margin: "0 auto",
     }}>
       {/* HEADER */}

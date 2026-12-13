@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Prep 2027 // Senior Backend Playbook</title>
+<style>
+:root{
+  --bg:#12151b; --bg2:#1a1e26; --card:#1d222b; --line:#2b313d; --text:#e7e6e1; --dim:#9aa2b1;
+  --amber:#e8963c; --amber-d:#8a5f2a; --teal:#4fd1c5; --teal-d:#2a6b64; --red:#e5697b; --green:#7fd88a; --blue:#6aa9ff;
+  --mono: ui-monospace,"SFMono-Regular",Consolas,Menlo,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:var(--teal)}
+header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#161a21,#12151b);padding:20px 24px 16px}
+.wrap{max-width:1200px;margin:0 auto}
+.hrow{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+.brand h1{font-size:14px;letter-spacing:.07em;text-transform:uppercase;margin:0;color:var(--dim);font-weight:600}
+.brand h1 b{color:var(--text)}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{font-family:var(--mono);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 14px;min-width:110px}
+.stat .n{color:var(--amber);font-size:19px;font-weight:700}
+.stat .l{font-size:10.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
+.meta{margin-top:12px;font-family:var(--mono);font-size:12px;color:var(--dim);display:flex;gap:20px;flex-wrap:wrap}
+.meta b{color:var(--text)}
+.overall{margin-top:12px;height:6px;background:#0e1116;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.overall i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber-d),var(--amber));transition:width .3s}
+nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+nav .wrap{display:flex}
+nav button{background:none;border:none;color:var(--dim);padding:13px 15px;font-size:13px;font-weight:600;cursor:pointer;border-bottom:2px solid transparent;font-family:var(--sans)}
+nav button:hover{color:var(--text)} nav button.on{color:var(--amber);border-bottom-color:var(--amber)}
+main{max-width:1200px;margin:0 auto;padding:24px 24px 80px}
+.panel{display:none} .panel.on{display:block;animation:f .25s ease}
+@keyframes f{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+h2{font-size:20px;margin:0 0 4px} h3{font-size:15px;margin:22px 0 8px}
+.sub{color:var(--dim);font-size:13.5px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:12px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card .big{font-family:var(--mono);font-size:24px;color:var(--amber);font-weight:700}
+.card .lbl{font-size:12px;color:var(--dim);margin-top:2px}
+.card.pos{border-left:3px solid var(--green)} .card.neg{border-left:3px solid var(--red)} .card.neu{border-left:3px solid var(--amber)}
+.callout{background:#22242b;border-left:3px solid var(--amber);padding:12px 16px;border-radius:6px;font-size:13.5px;color:var(--dim);margin:14px 0}
+.callout b{color:var(--text)} .callout.t{border-left-color:var(--teal)} .callout.r{border-left-color:var(--red)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px} @media(max-width:760px){.two{grid-template-columns:1fr}}
+.tag{display:inline-block;font-family:var(--mono);font-size:10.5px;text-transform:uppercase;padding:2px 8px;border-radius:20px;border:1px solid var(--teal-d);color:var(--teal);margin-left:6px}
+.tag.a{border-color:var(--amber-d);color:var(--amber)} .tag.r{border-color:#8a3040;color:var(--red)} .tag.g{border-color:#2f6b38;color:var(--green)}
+details.qa{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:9px;overflow:hidden}
+details.qa summary{list-style:none;cursor:pointer;padding:13px 16px;font-weight:600;font-size:14.5px;display:flex;gap:10px;align-items:flex-start}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary::after{content:"+";margin-left:auto;color:var(--dim);font-size:18px;font-weight:400}
+details.qa[open] summary::after{content:"–"}
+details.qa .body{padding:0 18px 14px 18px;color:var(--dim);font-size:13.7px}
+details.qa .body ul,details.qa .body ol{margin:6px 0;padding-left:20px} details.qa .body li{margin:3px 0}
+details.qa .body b{color:var(--text)}
+code{font-family:var(--mono);background:#12151b;border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--teal);font-size:12.3px}
+.search{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;max-width:440px;margin-bottom:12px}
+.search input{background:none;border:none;outline:none;color:var(--text);font-size:13.5px;width:100%;font-family:var(--sans)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{font-size:12px;border:1px solid var(--line);background:var(--card);color:var(--dim);padding:4px 12px;border-radius:20px;cursor:pointer;font-family:var(--sans)}
+.chip.on{border-color:var(--amber);color:var(--amber)}
+table{width:100%;border-collapse:collapse;font-size:13.3px;margin:8px 0}
+th{text-align:left;color:var(--amber);font-family:var(--mono);font-size:11px;text-transform:uppercase;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:8px 10px;border-bottom:1px solid var(--line);color:var(--dim);vertical-align:top} td b{color:var(--text)}
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 8px;overflow-x:auto}
+.week{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
+.week>summary{list-style:none;cursor:pointer;padding:13px 16px;display:flex;align-items:center;gap:12px}
+.week>summary::-webkit-details-marker{display:none}
+.wn{font-family:var(--mono);color:var(--amber);background:#2a1f14;border:1px solid var(--amber-d);border-radius:6px;padding:2px 9px;font-size:12.5px}
+.wt{font-weight:600;font-size:14.5px} .wd{font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+.wp{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--amber)}
+.week .inner{padding:2px 16px 12px}
+.ck{display:flex;gap:11px;align-items:flex-start;padding:7px 0;border-bottom:1px solid #232834;font-size:13.7px}
+.ck:last-child{border-bottom:none}
+.ck input{width:16px;height:16px;accent-color:var(--amber);margin-top:3px;flex-shrink:0;cursor:pointer}
+.ck label{cursor:pointer;flex:1;color:var(--text)} .ck.done label{color:var(--dim);text-decoration:line-through}
+.pat{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
+.pat>summary{list-style:none;cursor:pointer;padding:12px 16px;display:flex;gap:10px;align-items:center;font-weight:600;font-size:14.5px}
+.pat>summary::-webkit-details-marker{display:none}
+.pat .inner{padding:0 16px 12px}
+.pat .why{font-size:13px;color:var(--dim);margin:0 0 6px}
+.prob{display:flex;gap:10px;align-items:center;padding:5px 0;font-size:13.5px}
+.prob input{accent-color:var(--amber)} .prob a{margin-left:auto;font-size:11.5px;font-family:var(--mono)}
+.prob.done span{color:var(--dim);text-decoration:line-through}
+form.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+form.add input,form.add select,form.add textarea{background:#12151b;border:1px solid var(--line);color:var(--text);padding:8px 10px;border-radius:6px;font-size:13px;font-family:var(--sans)}
+button.btn{background:var(--amber);border:none;color:#1a1208;padding:8px 14px;border-radius:6px;font-weight:700;font-size:13px;cursor:pointer}
+button.x{background:none;border:1px solid var(--line);color:var(--dim);border-radius:5px;cursor:pointer;padding:2px 8px;font-size:12px}
+footer{text-align:center;color:#4a505c;font-size:11.5px;padding:26px 0;font-family:var(--mono)}
+.src li{margin:5px 0;font-size:13px;color:var(--dim)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="hrow">
+    <div class="brand"><span class="dot"></span><h1><b>Career Prep 2027</b> · Senior Backend Playbook · Product/GCC + Services tracks</h1></div>
+    <div class="stats">
+      <div class="stat"><div class="n" id="sDays">–</div><div class="l">days to week 12 end</div></div>
+      <div class="stat"><div class="n" id="sTasks">0%</div><div class="l">plan tasks done</div></div>
+      <div class="stat"><div class="n" id="sDsa">0</div><div class="l">DSA solved</div></div>
+    </div>
+  </div>
+  <div class="meta"><span>Prepared: <b>13 Dec 2026</b></span><span>Plan window: <b>14 Dec 2026 – 7 Mar 2027</b></span><span>Assumed effort: <b>~14 hrs/week</b></span><span>Progress saves in this browser</span></div>
+  <div class="overall"><i id="overall"></i></div>
+</div></header>
+<nav><div class="wrap" id="tabs"></div></nav>
+<main id="main"></main>
+<footer>Offline file · market data gathered 13 Dec 2026 from public reports (forecasts ≠ outcomes) · verify figures before big decisions</footer>
+
+<script>
+/* ============ storage ============ */
+const S={
+  get(k,d){try{const v=localStorage.getItem('cp27:'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('cp27:'+k,JSON.stringify(v))}catch(e){}}
+};
+const mem={}; // fallback if storage blocked
+function getState(k){ if(k in mem) return mem[k]; const v=S.get(k,false); mem[k]=v; return v; }
+function setState(k,v){ mem[k]=v; S.set(k,v); }
+
+/* ============ DATA: market ============ */
+const MARKET_POS=[
+ {n:"12–15%",l:"Projected India tech hiring growth in 2027 (Quess Corp) — vs only 6–8% for IT services. Demand is concentrated in experienced people (4–12 yrs).",s:"Quess Hiring Outlook 2027, via NewsBytes/Analytics Insight, Nov 2026"},
+ {n:"+7.51%",l:"Forecast 2027 growth for the 7–10 year experience band (foundit), the strongest of any band. 0–3 yrs: +4.64%; 4–6 yrs: +2.41%; 11–15 yrs: +2.53%.",s:"foundit insights tracker via CXOToday"},
+ {n:"510,452",l:"Projected India GCC jobs hired in 2026 (3.4× since 2021). BFSI & FinTech recruits well above its share of centres.",s:"Business Today, 1 Jul 2026"},
+ {n:"515 GCCs",l:"Hyderabad as of Mar 2026 (>3 lakh people, ~20% of India's GCCs); >50% of new BFSI GCCs in India chose Hyderabad (Nasscom-Zinnov 2026).",s:"FICCI-Anarock; Nasscom-Zinnov via Deccan Chronicle"},
+ {n:"8.9 yrs",l:"Median experience of GCC hires cited in Quess' report — squarely your band. GCCs are building product, AI and core-platform ownership, not just support.",s:"CXOToday, Quess GCC report"},
+ {n:"1,000",l:"JPMorgan plans ~1,000 India technology hires (cloud, cybersecurity, AI data pipelines). CIBC announced a Hyderabad GCC (~2,000 jobs); Western Union opened an AI-led Hyderabad GCC.",s:"Business Standard / YourStory / Sightsinplus, 2026"}
+];
+const MARKET_NEG=[
+ {n:"-12.3%",l:"Software-development job postings on Indeed in India, May 2026 (overall postings -0.7%).",s:"People Matters, citing Indeed"},
+ {n:"<70k",l:"Net IT-BPM workforce additions in H1 FY27 vs ~95k a year earlier (HAN Digital). AI automation is a stated factor.",s:"Angel One / CXOToday"},
+ {n:"~110k",l:"Active tech openings in Apr 2026 (Xpheno), down 8% MoM; mid-to-senior roles were 54% of openings. Early-2026 reports described a multi-year low in active openings.",s:"Analytics India Magazine"},
+ {n:"Middle squeeze",l:"Commentary that IT-services pyramids are 'hollowing out from the middle' and ~40,000 layoffs (TeamLease) hit many mid-level / coordination roles.",s:"YourStory Sep 2026; The Star Apr 2026"},
+ {n:"Skill wall",l:"Hyderabad GCCs report struggling to fill niche, architect-level and cloud/data-architect roles for months, even while overall hiring is selective.",s:"Analytics India Magazine"}
+];
+const SIGNALS=[
+ ["Selective, not collapsing","Several reports call 2026 a year of 'precision over volume'. Total tech demand is mixed, but experienced, specialised hiring is rising."],
+ ["Your band + city + sector all line up","7–10 yrs (strongest-forecast band), Hyderabad (fastest-growing GCC hub), BFSI/FinTech (hiring above its share). That is the best combination available in India right now."],
+ ["What gets filtered out","Generic 'Java/Spring CRUD' profiles with no scale story, no cloud/Kubernetes evidence, no system-design depth, and no sign of AI-tool fluency."],
+ ["What gets rewarded","Ownership of a production platform, measurable impact, distributed-systems judgement, cloud-native delivery, observability, regulated-domain knowledge — and showing you use AI tools responsibly."],
+ ["IT services track","Slower growth (6–8%) and cautious net hiring; walk-ins still run (e.g. Hexaware's Hyderabad Java/Spring Boot/Microservices drive for 5–7 yrs). Treat as a strong safety net and quick-feedback practice ground, not the plan's centre of gravity."]
+];
+const LOOPS=[
+ ["Moody's (Sr SWE, Mar 2026)","System Design/LLD 60 min → DSA 60 min → Hiring Manager 90 min → Director 30 min. Heavy on communication and design clarity.","LeetCode Discuss"],
+ ["HackerRank (Sr Backend, Sep 2026)","Conversational backend/system-design round, distributed systems, concurrency, trade-offs, testing; one round involved using and reviewing AI-generated work.","LeetCode Discuss"],
+ ["HackerRank (Sr Backend, Nov 2025)","AI screen with 2 DSA → DSA round (2 medium-hard) → low-level design round.","Glassdoor"],
+ ["CleverTap (Sr Backend, Sep 2025)","Round with project deep-dive ('most complex feature you built'), DSA and resume questions.","LeetCode Discuss"],
+ ["Groww / Kotak (Backend)","Online assessment, then DSA mixed with project and system-design discussion; Kotak describes screening → design → project rounds.","Dataford guides"],
+ ["Google (Sr SWE, 2026)","Reports of 2 DSA + 1 system design onsite; from H2 2026 an AI-assisted 'code comprehension' round replaces one coding round.","Glassdoor; Exponent"],
+ ["Hexaware-style services drive","Resume screen → technical (Java, Spring Boot, microservices, project discussion) → HR. No aptitude/GD at 5+ yrs typically.","Hexaware listings; earlier guide"]
+];
+const SOURCES=[
+ ["Quess: tech hiring 12–15% in 2027 (NewsBytes, 30 Nov 2026)","https://www.newsbytesapp.com/news/business/tech-hiring-in-india-to-grow-12-15-in-2027-report/story"],
+ ["Technology Careers in 2027 (Analytics Insight)","https://www.analyticsinsight.net/career/technology-careers-in-2027-jobs-skills-salaries-and-opportunities"],
+ ["foundit: white-collar hiring 2027 by experience band (CXOToday)","https://cxotoday.com/research/india-projected-to-reach-1-38-crore-white-collar-jobs-in-2027-as-hiring-growth-more-than-doubles-to-8-16-foundit-insights-tracker/"],
+ ["GCC hiring 5.1 lakh in 2026 (Business Today)","https://www.businesstoday.in/jobs/story/at-5-1-lakh-jobs-indias-global-capability-centre-hiring-boom-scales-new-peak-540328-2026-07-01"],
+ ["GCCs: fewer people, AI-led openings +50% (CXOToday)","https://cxotoday.com/ai/gccs-in-india-higher-fewer-people-ai-led-openings-go-up-by-50/"],
+ ["Hyderabad 515 GCCs (People Matters / FICCI-Anarock)","https://www.peoplematters.in/amp/article/business/hyderabad-houses-515-global-capability-centres-to-add-50-70-in-next-1-year-ficci-anarock-report-52066"],
+ ["Hyderabad fastest-growing GCC hub (Deccan Chronicle)","https://www.deccanchronicle.com/amp/southern-states/telangana/hyderabad-becomes-fastest-growing-gcc-hub-in-india-1973127"],
+ ["Why Hyderabad draws BFSI GCCs (Zinnov, Oct 2026)","https://zinnov.com/centers-of-excellence/why-hyderabad-is-drawing-the-next-wave-of-bfsi-gccs-blog/"],
+ ["Hyderabad GCCs hit a skill wall (AIM)","https://analyticsindiamag.com/gcc/hyderabads-gcc-momentum-meets-a-skill-wall"],
+ ["JPMorgan to hire 1,000 tech professionals in India (YourStory)","https://yourstory.com/ai-story/jpmorgan-india-gcc-hiring-1000-tech-jobs"],
+ ["Software job postings fall 12.3% (People Matters / Indeed)","https://www.peoplematters.in/amp/news/recruiting-and-onboarding/software-job-postings-fall-123percent-as-ai-reshapes-tech-hiring-in-india-indeed-50486"],
+ ["Tech hiring momentum hits a road bump (AIM / Xpheno)","https://analyticsindiamag.com/gcc/indias-tech-hiring-momentum-hits-a-road-bumpbut-dont-blame-ai-just-yet"],
+ ["IT services pyramid hollowing from the middle (YourStory)","https://yourstory.com/2026/09/indias-it-services-pyramid-is-hollowing-out-from-the-middle"],
+ ["IT-BPM net hiring slows in H1 FY27 (CXOToday)","https://cxotoday.com/ai/how-ai-automation-is-slowing-indias-it-bpm-net-hiring-in-h1-fy27/"],
+ ["AI-assisted coding interviews: Google guide (Exponent)","https://www.tryexponent.com/blog/google-ai-coding-interview"],
+ ["Senior engineer interviews 2025–26: what decides offers (Medium)","https://medium.com/@rohitverma_87831/senior-engineer-interviews-in-2025-2026-what-actually-decides-your-offer-a-real-unfiltered-dd035414ef7d"],
+ ["Spring Framework 7 / Spring Boot 4 (InfoQ)","https://www.infoq.com/news/2025/11/spring-7-spring-boot-4"],
+ ["Best system design resources 2026 (Educative); DDIA 2nd ed (ComputingForGeeks)","https://computingforgeeks.com/best-system-design-books/"]
+];
+
+/* ============ DATA: plan ============ */
+const WEEKS=[
+ {w:1,d:"14–20 Dec",t:"Baseline, positioning, setup",tasks:[
+  "Timed diagnostic: 3 LeetCode mediums at 30 min each, note which patterns you stall on",
+  "Whiteboard a payment API + ledger design in 40 min with no help; list the gaps afterwards",
+  "Rewrite resume: 6–8 impact bullets (scale, latency, money/volume, ownership), 1–2 pages, ATS-clean",
+  "Update LinkedIn headline/About; switch on 'open to work' for recruiters only; set job alerts (LinkedIn, Naukri, Instahyre)",
+  "Build target list in 3 tiers: Tier 1 dream (bank GCCs, top FinTech/product), Tier 2 solid, Tier 3 practice/services",
+  "DSA: Arrays & Hashing + Two Pointers (10 problems from the DSA tab)",
+  "Skim Java 25 LTS and Spring Boot 4 changes (Java & Spring tab, ~1 hour)",
+  "Block calendar: 1.5 h weekday mornings/evenings + two 3-hour weekend blocks"]},
+ {w:2,d:"21–27 Dec",t:"DSA core + distributed-systems foundations",tasks:[
+  "DSA: Sliding Window, Stack, Binary Search (12 problems)",
+  "Start DDIA 2nd edition: data models, storage, replication, partitioning (read, then explain each chapter aloud in 5 min)",
+  "AWS SAA course, part 1: IAM, VPC, EC2, ELB/ASG",
+  "Write 3 STAR stories (incident, conflict, hard technical decision) in the behavioural bank",
+  "Hands-on: containerise one Spring Boot service with a multi-stage Dockerfile and run it locally"]},
+ {w:3,d:"28 Dec–3 Jan",t:"Linked lists, trees + first design patterns",tasks:[
+  "DSA: Linked List and Trees/BST (14 problems)",
+  "Design on paper in 35 min each: URL shortener, rate limiter",
+  "AWS SAA part 2: S3, RDS/Aurora, DynamoDB, SQS/SNS/EventBridge",
+  "Send 10 referral / re-connect messages (ex-colleagues, bank-tech people on LinkedIn); keep it short and specific",
+  "Java refresh: Java Memory Model, locks, CompletableFuture, virtual threads, ConcurrentHashMap internals"]},
+ {w:4,d:"4–10 Jan",t:"Heaps/intervals/backtracking + Kubernetes basics",tasks:[
+  "DSA: Heap, Intervals, Backtracking (14 problems)",
+  "Design: notification service, distributed cache (consistent hashing, eviction, stampede)",
+  "Kubernetes: run kind/minikube; deploy your Spring Boot image with Deployment, Service, ConfigMap/Secret, readiness+liveness probes, HPA",
+  "Get 2 peers to critique your resume; fix feedback",
+  "LLD warm-up in Java: LRU cache and rate limiter with clean interfaces and tests"]},
+ {w:5,d:"11–17 Jan",t:"Graphs + payments depth (your edge)",tasks:[
+  "DSA: Graphs (BFS/DFS, topological sort, union-find, Dijkstra) (14 problems)",
+  "Design: payment system with idempotency keys, double-entry ledger, reconciliation, retries, reversals",
+  "Write a 10-minute narrative of your own liquidity/cash-position architecture: problem, constraints, trade-offs, one thing you would redesign today",
+  "AWS SAA part 3: ECS/EKS, Lambda, API Gateway, CloudWatch; take practice test 1",
+  "Add OpenTelemetry tracing + Prometheus metrics to your Kubernetes demo; screenshot a trace for the portfolio"]},
+ {w:6,d:"18–24 Jan",t:"Dynamic programming + first mocks",tasks:[
+  "DSA: 1-D/2-D DP and Greedy (14 problems)",
+  "Mock 1 (DSA) with a peer or interviewing.io/Pramp-style partner; get written feedback",
+  "Mock 1 (system design) on a payments or event-driven prompt",
+  "Design: Kafka event pipeline, outbox pattern, saga (choreography vs orchestration), exactly-once reality",
+  "Behavioural bank complete: 8 stories (see Interview Ops tab)",
+  "Start applying to 5 Tier-3 companies (practice loops)"]},
+ {w:7,d:"25–31 Jan",t:"LLD + AI-assisted coding + more applications",tasks:[
+  "DSA: Tries + mixed timed sets (15 problems, 25–35 min each, spoken aloud)",
+  "LLD in Java: parking lot, order book, elevator, splitwise-style ledger (code + class diagram in 45 min each)",
+  "Practise AI-assisted coding: solve 3 problems with an AI assistant, but state a plan first, test, review and correct its output",
+  "AWS SAA practice test 2; revise weak domains",
+  "Apply to 8 Tier-2 companies; follow up on referrals"]},
+ {w:8,d:"1–7 Feb",t:"Mocks and engineering depth",tasks:[
+  "2 DSA mocks + 2 system-design mocks (one must be a banking/payments prompt)",
+  "Databases: indexing, query plans, isolation levels, optimistic vs pessimistic locking, sharding/partitioning, connection pools",
+  "JVM/performance: GC choice (G1 vs ZGC), heap sizing, thread pools, profiling approach, p99 latency debugging story",
+  "Build a small LLM-integrated Spring Boot service: timeout, retry, circuit breaker, cost cap, tracing, evals on a fixed test set",
+  "Review all mock notes; list top 3 weaknesses"]},
+ {w:9,d:"8–14 Feb",t:"Certification + Tier-1 push",tasks:[
+  "Sit AWS Certified Solutions Architect – Associate (SAA-C03) if scoring 80%+ on practice tests; else book 1 week later",
+  "Apply to 8–10 Tier-1 companies (via referral first, direct apply second)",
+  "Company-specific prep for the first 2 scheduled loops: read their engineering blogs, product, recent news",
+  "Services track: keep Java/Spring/microservices Q&A fresh; watch for walk-in drives (they give fast, low-cost practice)"]},
+ {w:10,d:"15–21 Feb",t:"Full-loop simulation",tasks:[
+  "One full simulated loop in a day: DSA 45 + design 60 + LLD 60 + behavioural 45, with breaks",
+  "Fix the top 3 weaknesses from the simulation; 10 timed mixed problems",
+  "Negotiation prep: write down current fixed/variable/ESOP/benefits, target range, notice-period options and buyout limits",
+  "Confirm references and documents are ready (payslips, relieving letters, certificates)"]},
+ {w:11,d:"22–28 Feb",t:"Live interviews + debrief loop",tasks:[
+  "After every interview write a 15-minute debrief: questions asked, where you stumbled, what to drill",
+  "Keep a light cadence: 3–5 DSA problems/day on interview days, 1 design/week",
+  "Send follow-ups and thank-you notes; ask recruiters for timelines and feedback",
+  "Keep applying; never stop the pipeline until an offer letter is signed"]},
+ {w:12,d:"1–7 Mar",t:"Offers, negotiation, decision",tasks:[
+  "Build a decision matrix: compensation, growth, tech, team, domain/client, stability, commute/WFH policy",
+  "Negotiate with competing timelines; ask for offer in writing; check variable pay, joining bonus, notice buyout, probation clauses",
+  "Background-check readiness and resignation plan",
+  "Retro: what worked; set a maintenance cadence (2 DSA/week, 1 design/month) so the skills do not decay"]}
+];
+
+/* ============ DATA: DSA ============ */
+const PATTERNS=[
+ {n:"Arrays & Hashing",why:"Frequency maps, grouping, prefix sums. Warm-up for every loop.",p:["Two Sum","Valid Anagram","Group Anagrams","Top K Frequent Elements","Product of Array Except Self","Longest Consecutive Sequence","Subarray Sum Equals K"]},
+ {n:"Two Pointers",why:"Sorted arrays, partitioning, in-place edits.",p:["Valid Palindrome","3Sum","Container With Most Water","Trapping Rain Water"]},
+ {n:"Sliding Window",why:"Substrings and subarrays with a constraint — very common for backend rounds.",p:["Best Time to Buy and Sell Stock","Longest Substring Without Repeating Characters","Longest Repeating Character Replacement","Minimum Window Substring","Sliding Window Maximum"]},
+ {n:"Stack & Monotonic Stack",why:"Parsing, next-greater-element patterns.",p:["Valid Parentheses","Min Stack","Daily Temperatures","Car Fleet","Largest Rectangle in Histogram"]},
+ {n:"Binary Search",why:"Also 'binary search on answer' (capacity/rate problems).",p:["Binary Search","Search in Rotated Sorted Array","Find Minimum in Rotated Sorted Array","Koko Eating Bananas","Time Based Key-Value Store","Median of Two Sorted Arrays"]},
+ {n:"Linked List",why:"Pointer manipulation; LRU cache doubles as a design question.",p:["Reverse Linked List","Merge Two Sorted Lists","Linked List Cycle","Reorder List","Remove Nth Node From End of List","LRU Cache","Merge k Sorted Lists"]},
+ {n:"Trees & BST",why:"Recursion fluency; traversal choices.",p:["Invert Binary Tree","Maximum Depth of Binary Tree","Lowest Common Ancestor of a Binary Tree","Binary Tree Level Order Traversal","Validate Binary Search Tree","Kth Smallest Element in a BST","Serialize and Deserialize Binary Tree","Binary Tree Maximum Path Sum"]},
+ {n:"Heap / Priority Queue",why:"Top-K, scheduling, streaming medians.",p:["Kth Largest Element in an Array","K Closest Points to Origin","Task Scheduler","Find Median from Data Stream","Design Twitter"]},
+ {n:"Intervals & Greedy",why:"Scheduling, meeting rooms, merging ranges.",p:["Merge Intervals","Insert Interval","Non-overlapping Intervals","Meeting Rooms II","Jump Game","Gas Station"]},
+ {n:"Backtracking",why:"Enumeration with pruning.",p:["Subsets","Combination Sum","Permutations","Word Search","Palindrome Partitioning","N-Queens"]},
+ {n:"Graphs",why:"BFS/DFS grids, dependency ordering, shortest paths.",p:["Number of Islands","Clone Graph","Course Schedule","Pacific Atlantic Water Flow","Rotting Oranges","Word Ladder","Redundant Connection","Network Delay Time","Cheapest Flights Within K Stops"]},
+ {n:"Dynamic Programming",why:"State definition + transitions; start 1-D, then 2-D.",p:["Climbing Stairs","House Robber","Coin Change","Longest Increasing Subsequence","Word Break","Unique Paths","Longest Common Subsequence","Partition Equal Subset Sum","Edit Distance","Decode Ways"]},
+ {n:"Tries & Misc",why:"Autocomplete-style problems; bit tricks.",p:["Implement Trie (Prefix Tree)","Design Add and Search Words Data Structure","Word Search II","Single Number"]}
+];
+
+/* ============ DATA: system design ============ */
+const SD_FRAME=`<ol>
+<li><b>Clarify</b> (3–5 min): users, core flows, scale (QPS, data size, growth), read/write ratio, consistency vs availability, latency target, regulatory needs.</li>
+<li><b>API + data model</b> (5 min): endpoints, key entities, access patterns drive the schema, idempotency keys.</li>
+<li><b>High-level design</b> (10 min): boxes and arrows, sync vs async boundaries, where state lives.</li>
+<li><b>Deep dives</b> (15–20 min): pick the 2 hardest parts (hot partitions, ordering, exactly-once effects, fan-out, caching) and go deep.</li>
+<li><b>Failure and operations</b> (5 min): retries, DLQs, backpressure, multi-AZ/region, observability (RED/USE, traces), rollout/rollback, capacity.</li>
+<li><b>Trade-offs out loud</b>: say what you chose, what you rejected and why. At senior level this is what is scored.</li></ol>`;
+const SD=[
+ {q:"Payment gateway / payment API",t:["core","banking"],a:`<ul><li>Idempotency keys at the API; unique constraint on (merchant, key); return the stored result on replay.</li><li>State machine: CREATED → AUTHORISED → CAPTURED → SETTLED / FAILED / REVERSED; only valid transitions, persisted with version.</li><li>Outbox pattern so DB write and event publish are atomic; Kafka for downstream (ledger, notifications, risk).</li><li>Timeouts are ambiguous: query-before-retry, reconcile with the rail's status API; never blind-retry a debit.</li><li>Audit trail immutable; PCI scope minimised via tokenisation; rate limit per client.</li></ul>`},
+ {q:"Double-entry ledger + reconciliation",t:["core","banking"],a:`<ul><li>Append-only journal; every transaction balances to zero across accounts; balances are derived or cached projections.</li><li>Concurrency: per-account serialisation (partition by account), or optimistic version checks; avoid distributed locks where partitioning works.</li><li>Reconciliation: daily/continuous matching vs external statements, break queue with ageing and ownership.</li><li>Multi-currency: store amounts as integer minor units + currency; FX rate snapshot on each posting.</li></ul>`},
+ {q:"Liquidity / cash-position aggregation (your domain)",t:["banking","edge"],a:`<ul><li>Ingest balances and movements from many sources (MT940/camt.053, APIs, events) → normalise → event-sourced position store.</li><li>Real-time intraday view vs end-of-day authoritative view; handle late and out-of-order events with event time + watermarking.</li><li>Hierarchy roll-ups (account → entity → bank → group), currency conversion, notional pooling/sweeps as rule-driven commands.</li><li>Entitlements and data-segregation per client; regulatory retention; full lineage for audit.</li><li><b>Tell this as a real story</b> — it is rare, relevant to bank GCCs, and differentiates you from generic candidates.</li></ul>`},
+ {q:"UPI-style instant payment switch",t:["banking"],a:`<ul><li>Low-latency, high-availability switch; sync request path with strict timeouts (seconds), async settlement.</li><li>VPA directory service (cached, strongly consistent writes), PSP-bank routing, deemed-success and reversal flows.</li><li>Dedup on transaction ID; exactly-once <i>effects</i> via idempotent consumers; DLQ + manual-review path.</li><li>Fraud scoring inline with a latency budget and graceful fallback to rules.</li></ul>`},
+ {q:"Rate limiter",t:["core"],a:`<ul><li>Algorithms: token bucket, sliding window log/counter; pick by burst tolerance and memory.</li><li>Distributed: Redis with atomic Lua script; per-key hashing; local pre-check to reduce hops.</li><li>Where: gateway for coarse limits, service for business limits; return 429 with Retry-After; fail-open vs fail-closed decision.</li></ul>`},
+ {q:"URL shortener",t:["core"],a:`<ul><li>ID generation: counter ranges per node + base62, or pre-generated key service; avoid collisions without a central bottleneck.</li><li>Read-heavy: cache + CDN redirects; 301 vs 302 (analytics); TTL/expiry; abuse and malware checks.</li></ul>`},
+ {q:"Notification service (email/SMS/push)",t:["core"],a:`<ul><li>Event in → template + preference lookup → channel queues with per-provider rate limits and retries with backoff.</li><li>Dedup, prioritisation (OTP vs marketing), quiet hours, provider failover, delivery receipts, DLQ.</li></ul>`},
+ {q:"Distributed cache",t:["core"],a:`<ul><li>Consistent hashing with virtual nodes; replication; eviction (LRU/LFU); write-through vs cache-aside vs write-behind.</li><li>Hot keys, stampede protection (single-flight, jittered TTL), invalidation strategy, stale-while-revalidate.</li></ul>`},
+ {q:"Kafka-based event pipeline",t:["core","edge"],a:`<ul><li>Partition key = ordering domain; consumer groups; rebalances and lag as the key health signal.</li><li>Delivery: at-least-once + idempotent consumers; transactions only where the whole flow supports them; schema registry with compatibility rules.</li><li>Retry topics with backoff, poison-message DLQ, replay strategy, compaction for state topics, back-pressure and consumer scaling limits (≤ partitions).</li></ul>`},
+ {q:"Saga / distributed transaction across services",t:["core","edge"],a:`<ul><li>Choreography (events) vs orchestration (coordinator); compensating actions are business operations, not rollbacks.</li><li>Outbox + idempotent handlers; timeouts and stuck-saga detection; visibility via a saga state table and traces.</li></ul>`},
+ {q:"Fraud / risk scoring pipeline",t:["banking"],a:`<ul><li>Inline rules + model scoring under a strict latency budget; async deep analysis; feature store with online/offline parity.</li><li>Decisions logged for audit and model feedback; human review queues; kill-switches and shadow mode for new rules.</li></ul>`},
+ {q:"Job scheduler / batch platform",t:["core"],a:`<ul><li>Scheduling store, leader election or sharded schedulers, at-least-once execution with idempotent jobs, leases and heartbeats.</li><li>Dependencies (DAG), retries, SLAs and alerts; replaces cron sprawl and EOD batch windows.</li></ul>`},
+ {q:"API gateway + multi-tenant platform",t:["core"],a:`<ul><li>AuthN/Z, routing, throttling, request validation, versioning (Spring 7/Boot 4 adds native API versioning), canary routing.</li><li>Tenant isolation: data, rate limits, noisy-neighbour protection, per-tenant config and feature flags.</li></ul>`},
+ {q:"Observability platform (you know this world)",t:["edge"],a:`<ul><li>OpenTelemetry collectors → Kafka → stores (metrics TSDB, logs, traces); sampling strategy (head vs tail), cardinality control.</li><li>SLOs and error budgets, alert quality (symptoms over causes), correlation by trace ID across Kafka headers, cost control.</li></ul>`},
+ {q:"Ticket booking / inventory (concurrency)",t:["core"],a:`<ul><li>Seat hold with TTL, optimistic locking or conditional updates, queueing for flash demand, idempotent confirmation, payment timeout release.</li></ul>`},
+ {q:"News feed / chat / search autocomplete (classic trio)",t:["core"],a:`<ul><li>Feed: fan-out on write vs read, celebrity hybrid. Chat: WebSockets, per-conversation ordering, delivery receipts. Autocomplete: trie/prefix index, top-K per prefix, update pipeline.</li></ul>`}
+];
+
+/* ============ DATA: java/spring ============ */
+const JAVA=[
+ {q:"Java 25 LTS — what to know cold",t:["core"],a:`<ul><li>Java 25 (Sept 2025) is the current LTS, after 21. Banks are mostly on 17/21 today, so know both what is new and the 17→21→25 delta.</li><li><b>Virtual threads</b> (final in 21): synchronised-block pinning was addressed in 24, so thread-per-request with blocking I/O scales better. Be able to say when they do not help (CPU-bound work, connection-pool limits).</li><li><b>Scoped values</b> and <b>flexible constructor bodies</b> are final in 25; compact source files/instance <code>main</code> are final (simple scripting). <b>Structured concurrency</b> was still a preview feature in 25 — say so rather than claiming it is final.</li><li>Compact object headers and GC improvements (generational Shenandoah, ZGC generational-only) reduce memory/latency.</li><li>Language: records, sealed types, pattern matching for switch and record patterns (final since 21), text blocks, Stream Gatherers (final in 24).</li><li>Verify exact status on openjdk.org/projects/jdk/25 the week before interviews.</li></ul>`},
+ {q:"Spring Framework 7 / Spring Boot 4 (Nov 2025)",t:["core"],a:`<ul><li>Baseline stays JDK 17 but the project recommends the latest LTS (25). Jakarta EE 11, Hibernate 7, Spring Security 7, <b>Jackson 3</b> default.</li><li><b>Modular auto-configuration</b>: the monolithic autoconfigure JAR is split into modules; starters renamed (e.g. <code>spring-boot-starter-webmvc</code>) → leaner classpaths, faster start.</li><li><b>Built-in API versioning</b> (path, header, query param, media type) in MVC and WebFlux.</li><li><b>Resilience features</b> (retry/backoff, concurrency limits) moved into Spring Framework core; still know Resilience4j for circuit breakers.</li><li>JSpecify null-safety annotations; new <code>RestTestClient</code>; Undertow not yet supported on Servlet 6.1.</li><li>Spring Boot 3.5 free OSS support ended June 2026 — a real reason enterprises are migrating now; expect migration questions.</li></ul>`},
+ {q:"Concurrency questions to be fluent in",t:["core"],a:`<ul><li>Java Memory Model: happens-before, volatile vs synchronized vs atomics, safe publication.</li><li>ConcurrentHashMap internals; CopyOnWriteArrayList trade-offs; BlockingQueue backpressure.</li><li>Thread pools: sizing for CPU vs I/O, queue choice, rejection policy; why unbounded queues cause outages.</li><li>CompletableFuture composition, timeouts, exception handling; deadlock, livelock, starvation diagnosis with thread dumps.</li></ul>`},
+ {q:"JVM + performance debugging story",t:["core"],a:`<ul><li>GC: G1 default, ZGC for very low pause; read GC logs; allocation rate vs promotion; heap/metaspace/direct memory leaks.</li><li>Tools: JFR, async-profiler, jcmd, heap dumps + MAT; Micrometer/Prometheus; trace-driven latency analysis.</li><li>Prepare one real incident: symptom → hypothesis → evidence → fix → prevention, with numbers.</li></ul>`},
+ {q:"Spring depth areas senior interviews hit",t:["core"],a:`<ul><li>Auto-configuration conditions and ordering; bean lifecycle and proxies (self-invocation trap).</li><li><code>@Transactional</code>: propagation, isolation, rollback rules, long transactions holding connections.</li><li>Spring Security: filter chain, JWT/OAuth2 resource server, method security.</li><li>Testing: slice tests, Testcontainers, contract tests, flaky-test policy.</li><li>Actuator, graceful shutdown, readiness/liveness, config management and secrets.</li></ul>`},
+ {q:"Microservices patterns checklist",t:["core"],a:`<ul><li>Outbox, saga, CQRS/event sourcing (when and when not), idempotent consumer, circuit breaker/bulkhead/timeout/retry with jitter.</li><li>Service boundaries via domain-driven design; data ownership; schema evolution; consumer-driven contracts.</li><li>Zero-downtime deploys: blue-green, canary, feature flags; backward-compatible DB migrations (expand/contract).</li></ul>`},
+ {q:"SQL / databases (often under-prepared)",t:["core"],a:`<ul><li>Indexes (B-tree, composite order, covering), reading EXPLAIN plans, N+1 queries, pagination (keyset vs offset).</li><li>Isolation levels and anomalies, deadlocks, optimistic vs pessimistic locking, SELECT … FOR UPDATE SKIP LOCKED for queues.</li><li>Sharding/partitioning, replication lag, when to use NoSQL, Redis data structures and persistence trade-offs.</li></ul>`}
+];
+
+/* ============ DATA: cloud / ai / ops ============ */
+const CLOUD=[
+ {q:"Why cloud + Kubernetes is the biggest gap to close",t:["core"],a:`<ul><li>Market data repeatedly lists cloud architecture, AI, data and cybersecurity as the fast-growing demand areas; job posts for senior Java roles list AWS/Azure services alongside Spring Boot.</li><li>Banks' GCC roles increasingly say 'cloud-native': containers, Kubernetes, IaC, CI/CD, observability.</li><li>Goal is credible hands-on depth plus one certification, not collecting badges.</li></ul>`},
+ {q:"Recommended certification path",t:["core"],a:`<ul><li><b>AWS Certified Solutions Architect – Associate (SAA-C03)</b>, exam fee about USD 150 (check AWS site) — most frequently requested cloud certification in postings. Study 6–8 weeks; build while you study.</li><li><b>Optional later:</b> CKAD (backend-developer-oriented) or CKA; Terraform Associate; AWS Developer Associate. Only if the target role asks for them.</li><li>If you work mostly with Azure at the client bank, take AZ-204/AZ-305 equivalents instead; ask your target teams which cloud they use.</li></ul>`},
+ {q:"Hands-on portfolio project (build once, talk about it in every loop)",t:["core"],a:`<ul><li>2–3 Spring Boot microservices (payments-style): REST + Kafka events, outbox, idempotent consumer, Postgres.</li><li>Docker → Kubernetes (kind locally, optionally EKS), Helm chart, readiness/liveness, HPA, config/secret handling.</li><li>CI/CD with GitHub Actions; Terraform for the cloud pieces; OpenTelemetry + Prometheus + Grafana dashboard; load test with k6 and write down p50/p99 before/after a fix.</li><li>README with architecture diagram and trade-offs. This turns 'I know it' into evidence.</li></ul>`},
+ {q:"Security and compliance language banks expect",t:["banking"],a:`<ul><li>Secrets management (Vault/KMS), mTLS, OAuth2/OIDC, least privilege, encryption at rest/in transit, audit logging, data residency, PCI-DSS scope reduction, SOC2/ISO basics, change management.</li></ul>`}
+];
+const AI=[
+ {q:"What changed in interviews (2025–26)",t:["core"],a:`<ul><li>Meta replaced one onsite coding round with a 60-minute AI-assisted round; Google announced an AI-assisted 'code comprehension' round for H2 2026; Canva, Shopify, LinkedIn and others run variants. Policy differs by company and even by round — ask the recruiter explicitly.</li><li>The bar moved: being scored on decomposition, verification, edge cases, reading unfamiliar code, and judgement about AI output — not typing speed.</li><li>Reported senior-backend loops also include questions about AI components in system design: LLM integration patterns, reliability, cost control.</li><li>Traditional DSA has not gone away at most product companies; prepare for both.</li></ul>`},
+ {q:"How to practise AI-assisted rounds",t:["core"],a:`<ul><li>State the plan before prompting; ask the AI for small, verifiable pieces; write or request tests first.</li><li>Read every generated line; point out bugs, complexity and edge cases aloud. Refusing to use AI reads as rigid; blind trust is worse.</li><li>Practise on a codebase you did not write: find a bug, add a feature, explain the data flow.</li></ul>`},
+ {q:"AI skills worth having as a banking backend engineer",t:["core"],a:`<ul><li>Calling LLM APIs safely: timeouts, retries, fallbacks, structured output validation, prompt versioning, PII redaction.</li><li>RAG basics: embeddings, chunking, vector stores, retrieval evaluation; guardrails and audit logging for regulated settings.</li><li>Cost and latency control: caching, model selection, batching, token budgets; evaluation sets and regression tests for prompts.</li><li>Spring AI exists as the Spring-ecosystem option; know the concepts first, the library second.</li><li>You do not need to become an ML engineer. 'Engineer who can safely integrate and operate AI features in a regulated system' is the valuable niche.</li></ul>`},
+ {q:"Use AI to prepare (without outsourcing your thinking)",t:["core"],a:`<ul><li>Have it quiz you, play interviewer, critique your design write-ups, and generate variants of problems you solved.</li><li>Always attempt first, then compare; keep a 'mistakes' log. Do not memorise AI answers — interviewers probe follow-ups.</li></ul>`}
+];
+const OPS=[
+ {q:"Where to find roles (Hyderabad focus)",t:["core"],a:`<ul><li><b>Bank/financial GCCs:</b> JPMorgan, Goldman Sachs, Wells Fargo, HSBC, UBS, Barclays, Vanguard, State Street, Northern Trust, Morgan Stanley, Citi, American Express, CIBC (new), LPL Financial (new), Western Union. Use each company's careers page + referrals.</li><li><b>FinTech/product:</b> payments and wealth platforms (e.g. Razorpay, PhonePe, Groww, CRED, Juspay-type companies), Visa/Mastercard/PayPal engineering centres.</li><li><b>Services/consulting with banking clients:</b> Hexaware, Infosys, TCS, Cognizant, Capgemini, Accenture, LTIMindtree, Tech Mahindra, EY/Deloitte tech arms.</li><li>Channels: referrals (highest yield), LinkedIn (set alerts, message hiring managers), Instahyre/Cutshort/Naukri for recruiters, company career pages, walk-in drives for services firms.</li></ul>`},
+ {q:"Resume rules for a senior backend engineer",t:["core"],a:`<ul><li>Top third: role, years, core stack, domain (corporate banking/liquidity, payments). Then 6–8 bullets: action + scale + metric + ownership ('Led X handling Y txns/day, cut p99 from A to B').</li><li>Name the architecture patterns you personally implemented (outbox, saga, idempotent consumers, circuit breakers) and observability work.</li><li>Cloud/Kubernetes/CI-CD: list only what you can discuss in depth. Add the portfolio repo link.</li><li>No client-confidential details; use 'a global bank' phrasing and generalised numbers.</li></ul>`},
+ {q:"Behavioural story bank (write 8, rehearse aloud)",t:["core"],a:`<ol><li>Biggest technical decision and trade-offs</li><li>Production incident you led</li><li>Disagreement with a peer or lead</li><li>Mentoring / raising team quality</li><li>A failure and what changed</li><li>Ambiguous requirements you shaped</li><li>Influencing without authority (cross-team/client)</li><li>Delivering under a hard deadline or regulatory date</li></ol>Use STAR; keep 'I' distinct from 'we'; end each with a measurable result and a lesson.`},
+ {q:"Compensation and negotiation",t:["core"],a:`<ul><li>Public salary data for this role is thin and noisy (sparse self-reported entries). Triangulate: recruiters, peers, Levels.fyi, AmbitionBox, Glassdoor, and the offer's structure — do not anchor on one site.</li><li>Know your total comp: fixed, variable, bonus, stock, benefits. Compare like-for-like.</li><li>Create competing timelines: schedule final rounds close together. Ask for the offer in writing; negotiate base, joining bonus, notice buyout, designation/level.</li><li>Decline politely and keep relationships; the market is small.</li></ul>`},
+ {q:"Notice period strategy",t:["core"],a:`<ul><li>Check your contract: length, buyout clause, garden leave. Many GCCs prefer 30–60 days; some accept longer for senior hires.</li><li>Tell recruiters your real notice period early; ask whether buyout is possible. Do not resign before a signed offer and cleared background check.</li></ul>`},
+ {q:"Services-track play (Hexaware-style walk-ins)",t:["core"],a:`<ul><li>Useful as a safety net and for fast feedback. For 5–7+ yrs roles expect: resume screen → technical (Java, Spring Boot, microservices, project) → HR. Carry resumes, ID, payslips, relieving letters.</li><li>Keep your Java/Spring/microservices Q&A warm (use your earlier Hexaware prep guide). Do not let services interviews eat weeks needed for Tier-1 prep.</li><li>Be clear on level and band: services offers can lag GCC/product comp for the same experience; compare total package and growth path.</li></ul>`},
+ {q:"Red flags and due diligence",t:[],a:`<ul><li>Vague role scope, repeated re-hiring of the same position, no clarity on team/client, pressure to resign before paperwork, heavy bench policies.</li><li>Ask: team size, on-call, tech stack, release cadence, how performance is measured, attrition, AI-tool policy, WFH/hybrid terms in writing.</li></ul>`}
+];
+
+/* ============ DATA: resources ============ */
+const RES=[
+ {n:"NeetCode 150 + roadmap",c:"DSA",$:"Free (premium optional)",u:"https://neetcode.io",w:"Weeks 1–8",d:"Structured pattern roadmap with video solutions; your main DSA spine. 100–150 well-chosen, timed problems is enough for most engineers."},
+ {n:"LeetCode (problemset, Top Interview 150)",c:"DSA",$:"Free / Premium",u:"https://leetcode.com/problemset/",w:"Weeks 1–10",d:"Practice with a timer; Premium only if you target specific companies' question lists."},
+ {n:"LeetCode Discuss: Interview Experiences",c:"DSA",$:"Free",u:"https://leetcode.com/discuss/interview-experience/",w:"Weeks 6–11",d:"Recent loops from real candidates, including senior backend roles at Indian and global companies."},
+ {n:"Tech Interview Handbook",c:"General",$:"Free",u:"https://www.techinterviewhandbook.org",w:"Week 1 + 10",d:"Study plans, behavioural question guide, resume and negotiation advice."},
+ {n:"Designing Data-Intensive Applications, 2nd ed. (Kleppmann & Riccomini, Mar 2026)",c:"System design",$:"Book",u:"https://dataintensive.net",w:"Weeks 2–8",d:"Foundation for replication, partitioning, transactions, streams. Make sure you buy the 2nd edition."},
+ {n:"Hello Interview: System Design in a Hurry",c:"System design",$:"Free (mocks paid)",u:"https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction",w:"Weeks 3–9",d:"Interview-focused delivery framework and worked designs; paid mocks give written feedback."},
+ {n:"ByteByteGo (Alex Xu): System Design Interview vol 1 & 2",c:"System design",$:"Book / subscription",u:"https://bytebytego.com",w:"Weeks 3–8",d:"Visual walk-throughs of ~30 classic designs; good second pass after DDIA concepts."},
+ {n:"System Design Primer (GitHub)",c:"System design",$:"Free",u:"https://github.com/donnemartin/system-design-primer",w:"Weeks 2–6",d:"Free overview of building blocks and trade-offs; flash cards."},
+ {n:"MIT 6.5840 Distributed Systems lectures",c:"System design",$:"Free",u:"https://pdos.csail.mit.edu/6.824/",w:"Optional deep dive",d:"Raft, replication and consistency from first principles. Optional, strong for staff-level depth."},
+ {n:"microservices.io (Chris Richardson patterns)",c:"Microservices",$:"Free",u:"https://microservices.io/patterns/index.html",w:"Weeks 4–7",d:"Canonical write-ups for saga, outbox, CQRS, API composition, circuit breaker."},
+ {n:"Release It! 2nd ed. (Nygard)",c:"Microservices",$:"Book",u:"https://pragprog.com/titles/mnee2/release-it-second-edition/",w:"Weeks 6–9",d:"Stability patterns and failure stories: timeouts, bulkheads, circuit breakers. Fits your reliability background."},
+ {n:"Building Microservices, 2nd ed. (Newman)",c:"Microservices",$:"Book",u:"https://samnewman.io/books/building_microservices_2nd_edition/",w:"As reference",d:"Boundaries, data ownership, deployment, testing, organisation."},
+ {n:"Effective Java, 3rd ed. (Bloch)",c:"Java",$:"Book",u:"https://www.oreilly.com/library/view/effective-java/9780134686097/",w:"Weeks 1–5",d:"Idiomatic Java, equals/hashCode, immutability, generics, exceptions."},
+ {n:"Java Concurrency in Practice (Goetz)",c:"Java",$:"Book",u:"https://jcip.net",w:"Weeks 3–6",d:"Still the best treatment of the Java Memory Model and thread-safety design."},
+ {n:"OpenJDK JDK 25 project page",c:"Java",$:"Free",u:"https://openjdk.org/projects/jdk/25/",w:"Week 1 + interview week",d:"Authoritative feature list for the current LTS; check which features are final vs preview."},
+ {n:"Spring blog + Spring Boot 4 migration guide",c:"Java",$:"Free",u:"https://spring.io/blog",w:"Weeks 1–2",d:"Release notes and migration advice for Boot 4 / Framework 7."},
+ {n:"Baeldung",c:"Java",$:"Free (some paid)",u:"https://www.baeldung.com",w:"As reference",d:"Practical Spring/Java tutorials with code; good for quick refreshers."},
+ {n:"Resilience4j docs",c:"Java",$:"Free",u:"https://resilience4j.readme.io/docs/getting-started",w:"Weeks 4–6",d:"Circuit breaker, retry, bulkhead, rate limiter configuration."},
+ {n:"Apache Kafka documentation",c:"Microservices",$:"Free",u:"https://kafka.apache.org/documentation/",w:"Weeks 5–6",d:"Semantics, transactions, consumer groups, replication — be exact in interviews."},
+ {n:"AWS Skill Builder (SAA exam prep)",c:"Cloud",$:"Free + paid",u:"https://skillbuilder.aws",w:"Weeks 2–9",d:"Official learning plan and practice questions for SAA-C03."},
+ {n:"AWS Certified Solutions Architect – Associate",c:"Cloud",$:"~USD 150 exam",u:"https://aws.amazon.com/certification/certified-solutions-architect-associate/",w:"Week 9",d:"Most-requested cloud certification in postings; check the current exam guide."},
+ {n:"Kubernetes docs: tutorials + kind",c:"Cloud",$:"Free",u:"https://kubernetes.io/docs/tutorials/",w:"Weeks 4–7",d:"Official hands-on tutorials; pair with kind for a local cluster."},
+ {n:"killer.sh / KodeKloud (CKAD/CKA labs)",c:"Cloud",$:"Paid",u:"https://kodekloud.com",w:"Optional",d:"Only if you decide to sit CKAD/CKA; hands-on labs and exam simulators."},
+ {n:"OpenTelemetry docs",c:"Cloud",$:"Free",u:"https://opentelemetry.io/docs/",w:"Week 5",d:"Instrument your demo services; talk about traces/metrics/logs correlation fluently."},
+ {n:"Exponent AI-assisted coding guides",c:"AI-era",$:"Free article",u:"https://www.tryexponent.com/blog/google-ai-coding-interview",w:"Week 7",d:"What AI-enabled rounds look like at Google/Meta and how they are scored."},
+ {n:"Spring AI reference",c:"AI-era",$:"Free",u:"https://docs.spring.io/spring-ai/reference/",w:"Week 8",d:"Optional: build the small LLM-integrated service with Spring tooling."},
+ {n:"interviewing.io / Pramp-style mocks / peer swaps",c:"Mocks",$:"Free to paid",u:"https://interviewing.io",w:"Weeks 6–11",d:"At least 4 live mocks before real loops; nothing replaces speaking under pressure."},
+ {n:"Levels.fyi, AmbitionBox, Glassdoor India",c:"Career",$:"Free",u:"https://www.levels.fyi",w:"Weeks 9–12",d:"Compensation triangulation and interview reports; treat single data points with caution."},
+ {n:"Instahyre / Cutshort / LinkedIn / Naukri",c:"Career",$:"Free",u:"https://www.instahyre.com",w:"Week 1 onward",d:"Recruiter-driven inbound; keep profiles aligned with your resume headline."}
+];
+
+/* ============ helpers ============ */
+const $=s=>document.querySelector(s);
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function tagHtml(t){const m={core:'a',banking:'g',edge:'',hard:'r'};return (t||[]).map(x=>`<span class="tag ${m[x]||''}">${x}</span>`).join('')}
+function qaList(list,id){
+  let h=`<div class="search"><span style="color:#5c6472">⌕</span><input placeholder="Search…" oninput="filt('${id}',this.value)"></div><div id="${id}">`;
+  list.forEach(x=>{h+=`<details class="qa" data-s="${esc((x.q+' '+x.a).toLowerCase())}"><summary><span>${x.q}</span>${tagHtml(x.t)}</summary><div class="body">${x.a}</div></details>`});
+  return h+`</div>`;
+}
+window.filt=function(id,v){v=v.toLowerCase();document.querySelectorAll('#'+id+' .qa').forEach(e=>{e.style.display=e.dataset.s.includes(v)?'':'none'})};
+
+/* ============ render ============ */
+const TABS=[["market","Market Brief"],["strategy","Strategy"],["plan","12-Week Plan"],["dsa","DSA"],["sd","System Design"],["java","Java & Spring"],["cloud","Cloud & K8s"],["ai","AI-Era"],["ops","Interview Ops"],["res","Resources"],["track","Tracker"]];
+const main=$('#main');
+TABS.forEach(([id,l],i)=>{const b=document.createElement('button');b.textContent=l;b.dataset.t=id;if(i===0)b.className='on';b.onclick=()=>show(id);$('#tabs').appendChild(b)});
+function show(id){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===id));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));window.scrollTo(0,0)}
+function panel(id,html){const s=document.createElement('section');s.className='panel'+(id==='market'?' on':'');s.id='p-'+id;s.innerHTML=html;main.appendChild(s)}
+
+/* market */
+panel('market',`
+<h2>Market Brief — India IT, senior backend / FinTech (as of 13 Dec 2026)</h2>
+<p class="sub">Findings from public reports and candidate-reported interview loops. Forecasts are not outcomes, sources vary in quality, and some figures conflict. I flag that rather than smoothing it over.</p>
+<div class="callout"><b>Bottom line.</b> The market is selective, not closed. Overall software postings have softened and entry/middle-layer services roles are under pressure, but demand for <b>experienced engineers (≈7–10 yrs), in GCCs, in BFSI/FinTech, in Hyderabad</b> is among the strongest segments. You sit in that segment. The risk is not the market, it is looking like a generic Java/Spring profile.</div>
+<h3>Tailwinds</h3>
+<div class="grid">${MARKET_POS.map(c=>`<div class="card pos"><div class="big">${c.n}</div><div class="lbl">${c.l}</div><div class="lbl" style="margin-top:6px;font-family:var(--mono);font-size:11px">${c.s}</div></div>`).join('')}</div>
+<h3>Headwinds</h3>
+<div class="grid">${MARKET_NEG.map(c=>`<div class="card neg"><div class="big" style="color:var(--red)">${c.n}</div><div class="lbl">${c.l}</div><div class="lbl" style="margin-top:6px;font-family:var(--mono);font-size:11px">${c.s}</div></div>`).join('')}</div>
+<h3>What it means for you</h3>
+<div class="tbl"><table><tr><th style="width:230px">Signal</th><th>Interpretation</th></tr>${SIGNALS.map(s=>`<tr><td><b>${s[0]}</b></td><td>${s[1]}</td></tr>`).join('')}</table></div>
+<div class="callout r"><b>Data caveats.</b> (1) Reports disagree: forecasts for 2027 are positive while mid-2026 posting counts were weak; both can be true. (2) Some outlets are low-rigour aggregators; I leaned on named research firms (Quess, foundit, Xpheno, Nasscom-Zinnov, FICCI) where possible. (3) Public salary data for 'Sr Java backend' in India is very sparse and inconsistent, so I deliberately give no salary numbers. Use recruiters and offers to price yourself.</div>
+<h3>Interview loops reported by candidates (senior backend)</h3>
+<div class="tbl"><table><tr><th>Company / source</th><th>Loop observed</th><th>Where reported</th></tr>${LOOPS.map(l=>`<tr><td><b>${l[0]}</b></td><td>${l[1]}</td><td>${l[2]}</td></tr>`).join('')}</table></div>
+<p class="sub" style="margin-top:8px">Pattern: DSA is still present (easy–medium to medium-hard), system design is the round that ranks senior candidates, project deep-dives are universal, and AI-related discussion is a new add-on.</p>
+<h3>Sources</h3><ul class="src">${SOURCES.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a></li>`).join('')}</ul>`);
+
+/* strategy */
+panel('strategy',`
+<h2>Strategy — two tracks, one engine</h2>
+<p class="sub">Both tracks share one foundation: strong Java/Spring/microservices, a story you can tell, and cloud-native evidence. They differ in the extra weight on DSA and design.</p>
+<div class="two">
+ <div class="card"><div class="big" style="font-size:18px">Track A — Product / GCC / FinTech</div><div class="lbl" style="margin-top:6px">Bank tech centres, payments/wealth platforms, product companies.</div>
+  <ul class="lbl"><li><b>Weights:</b> DSA 30% · System design 30% · LLD 10% · Java/Spring depth 10% · Cloud 10% · Behavioural 10%</li><li><b>Loop:</b> 4–6 rounds over 2–4 weeks; DSA + design + manager + director.</li><li><b>Edge:</b> banking/payments depth, reliability, observability, 9 yrs of real ownership.</li><li><b>Gaps to close:</b> pattern fluency under a timer, design on a blank page, cloud/K8s evidence, AI fluency.</li></ul></div>
+ <div class="card"><div class="big" style="font-size:18px">Track B — IT services (Hexaware-type)</div><div class="lbl" style="margin-top:6px">Walk-ins and drives, delivery roles on bank clients.</div>
+  <ul class="lbl"><li><b>Weights:</b> Java/Spring/microservices Q&A 40% · Project narrative 25% · Design basics 15% · HR/comp 20%</li><li><b>Loop:</b> same-day or few-day: technical → HR.</li><li><b>Role:</b> safety net, practice reps, bargaining leverage.</li><li><b>Watch:</b> band and level vs GCC offers; slower hiring growth (6–8%).</li></ul></div>
+</div>
+<h3>Operating principles</h3>
+<ul class="lbl" style="color:var(--dim);font-size:13.5px">
+<li><b>Depth over breadth.</b> At 9 years you are judged on judgement and ownership. Pick 3 stories and 3 designs you can defend for 20 minutes each.</li>
+<li><b>Spaced repetition.</b> Re-solve problems you failed after 3 and 10 days. Track in the DSA tab.</li>
+<li><b>Mock early, mock often.</b> At least 4 live mocks before real interviews; record yourself once.</li>
+<li><b>Pipeline discipline.</b> Aim for 25–35 quality applications/referrals over weeks 3–10 so several loops overlap, which helps negotiation.</li>
+<li><b>Protect the job and your health.</b> The plan assumes about 14 h/week. If you have less, extend to 16 weeks rather than cramming.</li>
+<li><b>Sequence by risk.</b> Practice loops (Tier 3) first, then Tier 2, then Tier 1 once you have momentum and have fixed obvious flaws.</li></ul>
+<h3>Time budget per week (≈14 h)</h3>
+<div class="tbl"><table><tr><th>Block</th><th>Hours</th><th>Notes</th></tr>
+<tr><td><b>DSA</b></td><td>5</td><td>1 problem/weekday + 2 on weekend, timed, say your reasoning aloud</td></tr>
+<tr><td><b>System design / reading</b></td><td>4</td><td>1 design practice + DDIA reading</td></tr>
+<tr><td><b>Cloud / K8s / project</b></td><td>3</td><td>AWS course, hands-on lab, portfolio project</td></tr>
+<tr><td><b>Java/Spring + behavioural + applications</b></td><td>2</td><td>Revision, stories, outreach</td></tr></table></div>`);
+
+/* plan */
+let ph=`<h2>12-Week Plan</h2><p class="sub">Tick tasks as you finish. Progress is saved in this browser (localStorage). Open a week to see its tasks.</p>
+<div class="callout t"><b>Dates:</b> Week 1 starts Mon 14 Dec 2026; Week 12 ends Sun 7 Mar 2027. If you are mid-week now, start with the weekend half of Week 1 and shift everything by up to 3 days.</div>`;
+WEEKS.forEach(w=>{
+  ph+=`<details class="week" ${w.w===1?'open':''}><summary><span class="wn">W${String(w.w).padStart(2,'0')}</span><span><div class="wt">${w.t}</div><div class="wd">${w.d}</div></span><span class="wp" id="wp${w.w}"></span></summary><div class="inner">`;
+  w.tasks.forEach((t,i)=>{const id=`t-${w.w}-${i}`;ph+=`<div class="ck" id="r-${id}"><input type="checkbox" id="${id}" onchange="tick('${id}',${w.w})"><label for="${id}">${t}</label></div>`});
+  ph+=`</div></details>`;
+});
+panel('plan',ph);
+
+/* dsa */
+let dh=`<h2>DSA — pattern-based, timed</h2><p class="sub">About ${PATTERNS.reduce((a,p)=>a+p.p.length,0)} problems across 13 patterns, enough for most senior loops when done with a timer and spoken reasoning. Rule: easy 15–20 min, medium 30 min, hard 45–60 min. If stuck 25 min, read the idea, close it, re-solve tomorrow without help.</p>
+<div class="callout"><b>How to practise:</b> (1) restate the problem and constraints, (2) brute force and complexity, (3) optimise, (4) code cleanly in Java, (5) dry-run with an edge case, (6) state time/space. Interviewers at this level value clean code, edge cases, readability and communication, not trick solutions.</div>
+<div class="callout t"><b>Pace:</b> ~12–14 new problems per week (weeks 1–7), about 93 in total, plus re-solves. This list is the 82-problem core; fill the remaining ~10 from the NeetCode roadmap in your weakest patterns. Resources: NeetCode roadmap videos, LeetCode problemset.</div>`;
+PATTERNS.forEach((pt,pi)=>{
+  dh+=`<details class="pat"><summary>${pt.n}<span class="tag" id="pc${pi}"></span></summary><div class="inner"><p class="why">${pt.why}</p>`;
+  pt.p.forEach((p,j)=>{const id=`d-${pi}-${j}`;dh+=`<div class="prob" id="r-${id}"><input type="checkbox" id="${id}" onchange="tickD('${id}')"><span>${p}</span><a target="_blank" rel="noopener" href="https://leetcode.com/problemset/?search=${encodeURIComponent(p)}">find ↗</a></div>`});
+  dh+=`</div></details>`;
+});
+panel('dsa',dh);
+
+/* sd */
+panel('sd',`<h2>System Design</h2><p class="sub">Senior loops use design to rank you. Practise out loud, 35–45 min each, then compare with a reference. Prompts tagged <span class="tag g">banking</span> / <span class="tag">edge</span> are where your experience lets you speak from real systems.</p>
+<div class="callout"><b>Delivery framework</b>${SD_FRAME}</div>${qaList(SD,'sdl')}
+<div class="callout t"><b>Study order:</b> DDIA foundations → Hello Interview framework → 10 classic designs from ByteByteGo → your banking prompts → 4 mocks. Write each design in a one-page note (requirements, API, data, diagram, deep dives, failure modes).</div>`);
+panel('java',`<h2>Java & Spring — refresh with the 2026 baseline</h2><p class="sub">Compact revision cards. For long Q&A sets (Java 17/21 features, Spring Boot internals, microservices), reuse your earlier Hexaware guide as the deep-dive companion.</p>${qaList(JAVA,'jl')}`);
+panel('cloud',`<h2>Cloud, Kubernetes, DevOps</h2><p class="sub">Your largest evidence gap. Close it with one certification and one real, observable, deployable project.</p>${qaList(CLOUD,'cl')}`);
+panel('ai',`<h2>AI-Era Interviewing and Skills</h2><p class="sub">Two separate things: how interviews now test AI fluency, and which AI-adjacent skills raise your market value.</p>${qaList(AI,'ail')}`);
+panel('ops',`<h2>Interview Operations</h2><p class="sub">Resume, channels, stories, negotiation and logistics.</p>${qaList(OPS,'opl')}`);
+
+/* resources */
+const CATS=['All',...Array.from(new Set(RES.map(r=>r.c)))];
+panel('res',`<h2>Best Resources</h2><p class="sub">${RES.length} curated items. Use the minimum set: one DSA roadmap, DDIA + one interview-design source, one cloud course + labs, mocks. More resources ≠ more progress. Prices and availability change, so confirm on the site.</p>
+<div class="search"><span style="color:#5c6472">⌕</span><input id="rq" placeholder="Search resources…" oninput="rfilt()"></div>
+<div class="chips" id="rchips">${CATS.map((c,i)=>`<button class="chip ${i===0?'on':''}" data-c="${c}">${c}</button>`).join('')}</div>
+<div class="tbl"><table id="rt"><thead><tr><th>Resource</th><th>Type</th><th>Cost</th><th>When</th><th>Why it earns a place</th></tr></thead><tbody></tbody></table></div>`);
+let rcat='All';
+function rfilt(){
+  const q=($('#rq').value||'').toLowerCase();
+  $('#rt tbody').innerHTML=RES.filter(r=>(rcat==='All'||r.c===rcat)&&(r.n+r.d+r.c).toLowerCase().includes(q)).map(r=>`<tr><td><a href="${r.u}" target="_blank" rel="noopener"><b>${r.n}</b></a></td><td>${r.c}</td><td>${r.$}</td><td>${r.w}</td><td>${r.d}</td></tr>`).join('');
+}
+window.rfilt=rfilt;
+document.addEventListener('click',e=>{if(e.target.classList.contains('chip')){rcat=e.target.dataset.c;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===e.target));rfilt()}});
+rfilt();
+
+/* tracker */
+panel('track',`<h2>Tracker</h2><p class="sub">Applications pipeline and mock-interview log. Saved in this browser only; export is not built in, so screenshot or copy occasionally.</p>
+<h3>Applications</h3>
+<form class="add" onsubmit="addApp(event)"><input id="aco" placeholder="Company" required><input id="aro" placeholder="Role"><select id="ati"><option>Tier 1</option><option>Tier 2</option><option>Tier 3</option><option>Services</option></select><select id="ast"><option>Applied</option><option>Referral sent</option><option>Screen</option><option>Technical</option><option>Onsite/Loop</option><option>Offer</option><option>Rejected</option><option>Withdrawn</option></select><input id="ano" placeholder="Notes"><button class="btn">Add</button></form>
+<div class="tbl"><table><thead><tr><th>Company</th><th>Role</th><th>Tier</th><th>Stage</th><th>Notes</th><th></th></tr></thead><tbody id="apps"></tbody></table></div>
+<h3>Mock interviews</h3>
+<form class="add" onsubmit="addMock(event)"><input type="date" id="mda" required><select id="mty"><option>DSA</option><option>System design</option><option>LLD</option><option>Behavioural</option><option>Java/Spring</option></select><input id="mwi" placeholder="With (peer/platform)"><select id="msc"><option>5 – strong</option><option>4</option><option selected>3</option><option>2</option><option>1 – weak</option></select><input id="mno" placeholder="Top feedback"><button class="btn">Add</button></form>
+<div class="tbl"><table><thead><tr><th>Date</th><th>Type</th><th>With</th><th>Score</th><th>Feedback</th><th></th></tr></thead><tbody id="mocks"></tbody></table></div>`);
+function renderApps(){const a=getState('apps')||[];$('#apps').innerHTML=a.map((x,i)=>`<tr><td><b>${esc(x.co)}</b></td><td>${esc(x.ro)}</td><td>${x.ti}</td><td>${x.st}</td><td>${esc(x.no)}</td><td><button class="x" onclick="delApp(${i})">✕</button></td></tr>`).join('')||'<tr><td colspan="6">No applications yet.</td></tr>'}
+function renderMocks(){const a=getState('mocks')||[];$('#mocks').innerHTML=a.map((x,i)=>`<tr><td>${x.da}</td><td>${x.ty}</td><td>${esc(x.wi)}</td><td>${x.sc}</td><td>${esc(x.no)}</td><td><button class="x" onclick="delMock(${i})">✕</button></td></tr>`).join('')||'<tr><td colspan="6">No mocks logged yet.</td></tr>'}
+window.addApp=function(e){e.preventDefault();const a=getState('apps')||[];a.push({co:$('#aco').value,ro:$('#aro').value,ti:$('#ati').value,st:$('#ast').value,no:$('#ano').value});setState('apps',a);e.target.reset();renderApps()};
+window.delApp=function(i){const a=getState('apps')||[];a.splice(i,1);setState('apps',a);renderApps()};
+window.addMock=function(e){e.preventDefault();const a=getState('mocks')||[];a.push({da:$('#mda').value,ty:$('#mty').value,wi:$('#mwi').value,sc:$('#msc').value,no:$('#mno').value});setState('mocks',a);e.target.reset();renderMocks()};
+window.delMock=function(i){const a=getState('mocks')||[];a.splice(i,1);setState('mocks',a);renderMocks()};
+renderApps();renderMocks();
+
+/* progress */
+const TOTAL_TASKS=WEEKS.reduce((a,w)=>a+w.tasks.length,0);
+const TOTAL_DSA=PATTERNS.reduce((a,p)=>a+p.p.length,0);
+window.tick=function(id,w){const el=document.getElementById(id);setState(id,el.checked);document.getElementById('r-'+id).classList.toggle('done',el.checked);refresh()};
+window.tickD=function(id){const el=document.getElementById(id);setState(id,el.checked);document.getElementById('r-'+id).classList.toggle('done',el.checked);refresh()};
+function refresh(){
+  let done=0;
+  WEEKS.forEach(w=>{let c=0;w.tasks.forEach((t,i)=>{if(getState(`t-${w.w}-${i}`))c++});done+=c;const e=document.getElementById('wp'+w.w);if(e)e.textContent=c+'/'+w.tasks.length});
+  let ds=0;
+  PATTERNS.forEach((p,pi)=>{let c=0;p.p.forEach((x,j)=>{if(getState(`d-${pi}-${j}`))c++});ds+=c;const e=document.getElementById('pc'+pi);if(e)e.textContent=c+'/'+p.p.length});
+  const pct=Math.round(done/TOTAL_TASKS*100);
+  $('#sTasks').textContent=pct+'%';$('#sDsa').textContent=ds+'/'+TOTAL_DSA;
+  $('#overall').style.width=Math.round((done+ds)/(TOTAL_TASKS+TOTAL_DSA)*100)+'%';
+}
+function restore(){
+  WEEKS.forEach(w=>w.tasks.forEach((t,i)=>{const id=`t-${w.w}-${i}`;if(getState(id)){document.getElementById(id).checked=true;document.getElementById('r-'+id).classList.add('done')}}));
+  PATTERNS.forEach((p,pi)=>p.p.forEach((x,j)=>{const id=`d-${pi}-${j}`;if(getState(id)){document.getElementById(id).checked=true;document.getElementById('r-'+id).classList.add('done')}}));
+  refresh();
+}
+restore();
+
+/* countdown */
+(function(){const end=new Date('2027-03-07T23:59:00+05:30');const d=Math.ceil((end-new Date())/86400000);$('#sDays').textContent=d>0?d:0})();
+</script>
+</body>
+</html>

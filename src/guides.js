@@ -23,6 +23,7 @@ const HomeKeeperGuide = lazy(() => import('./Homekeeper.jsx'))
 const HomekeeperGuidemd = lazy(() =>
   import('./MarkdownGuide.jsx').then(module => ({ default: module.HomekeeperGuide }))
 )
+const CareerPrep2027 = lazy(() => import('./career-prep-2027.jsx'))
 
 export const GUIDES = [
   {
@@ -175,6 +176,13 @@ export const GUIDES = [
         icon: '🏢',
         description: 'Comprehensive guide for Hexaware Technologies',
         component: HexawareTech
+      },
+      {
+        id: 'career-prep-2027',
+        name: 'Career Prep 2027',
+        icon: '🚀',
+        description: 'Guide for career preparation in 2027',
+        component: CareerPrep2027
       }
     ]
   }
